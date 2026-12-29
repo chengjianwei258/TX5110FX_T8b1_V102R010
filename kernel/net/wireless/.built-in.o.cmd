@@ -1,0 +1,1 @@
+cmd_net/wireless/built-in.o :=  rm -f net/wireless/built-in.o; /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-ar rcSTPD net/wireless/built-in.o net/wireless/wext-core.o net/wireless/wext-proc.o net/wireless/wext-priv.o 

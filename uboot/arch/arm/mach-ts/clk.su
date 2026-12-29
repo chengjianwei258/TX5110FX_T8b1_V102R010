@@ -1,0 +1,2 @@
+arch/arm/mach-ts/clk.c:16:15:zynqmp_get_system_timer_freq	8	static
+arch/arm/mach-ts/clk.c:37:5:set_cpu_clk_info	8	static

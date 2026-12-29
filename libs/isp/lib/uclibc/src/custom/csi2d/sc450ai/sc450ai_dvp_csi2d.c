@@ -1,0 +1,136 @@
+#include "csi2d_common.h"
+
+static const reg_cfg_t csi2d_434_cr_setting[] = {
+};
+
+static const reg_cfg_t csi2d_434_csi2d_setting[] = {
+};
+
+static const reg_cfg_t csi2d_434_dphy_setting[] = {
+};
+
+static const reg_cfg_t csi2d_434_syscfg_setting[] = {
+};
+
+
+csi2d_drv_params_t sc450ai_dvp_csi2d_params = {
+	/* .cam_id = 0, */
+	.type = CSI2D_HW_TYPE_TX5215_42,
+	.inits = {
+		.enable= 0,
+		.csi2d_setting = csi2d_434_csi2d_setting,
+		.dphy_setting = csi2d_434_dphy_setting,
+		.grf_setting = csi2d_434_syscfg_setting,
+		.cr_setting = csi2d_434_cr_setting,
+	},
+	.params[0] = {
+		.code = CSI2D_MBUS_FMT_SRGGB12_1x12,
+		//.code = CSI2D_MBUS_FMT_SGBRG10_1x10,
+		.u = {
+			.s = {
+				.fcfg_clk = 20.0f,
+				.ipi[0] = {
+					.active = 1,
+					.vcid = 0,
+					.embedded_data_en = 0,
+					.hsd_time = 100,
+					.line_event_selection = 1,
+					.en_video = 1,
+					.en_line_start = 0,
+					.en_null = 0,
+					.en_blanking = 0,
+					.en_embedded = 1,
+					.ipi_sync_event_mode = 1,
+				},
+			},
+		},
+	},
+	.params[1] = {
+		.code = CSI2D_MBUS_FMT_SRGGB12_1x12,
+		.u = {
+			.s = {
+				.fcfg_clk = 20.0f,
+				.ipi[0] = {
+					.active = 1,
+					.vcid = 0,
+					.embedded_data_en = 0,
+					.hsd_time = 100,
+					.line_event_selection = 1,
+					.en_video = 1,
+					.en_line_start = 0,
+					.en_null = 0,
+					.en_blanking = 0,
+					.en_embedded = 1,
+					.ipi_sync_event_mode = 1,
+				},
+			},
+		},
+	},
+
+	.params[2] = {
+		.code = CSI2D_MBUS_FMT_SRGGB10_1x10,
+		.u = {
+			.s = {
+				.fcfg_clk = 24.0f,
+				.ipi[0] = {
+					.active = 1,
+					.vcid = 0,
+					.embedded_data_en = 0,
+					.hsd_time = 0x10,
+					.line_event_selection = 1,
+					.en_video = 1,
+					.en_line_start = 0,
+					.en_null = 0,
+					.en_blanking = 0,
+					.en_embedded = 1,
+					.ipi_sync_event_mode = 1,
+				},
+				.ipi[1] = {
+					.active = 0,
+					/*
+					.active = 1,
+					.vcid = 1,
+					.embedded_data_en = 0,
+					.hsd_time = 0x10,
+					.line_event_selection = 1,
+					.en_video = 1,
+					.en_line_start = 0,
+					.en_null = 0,
+					.en_blanking = 0,
+					.en_embedded = 1,
+					.ipi_sync_event_mode = 1,
+					*/
+				},
+			},
+		},
+	},
+	.params[3] = {
+		.code = CSI2D_MBUS_FMT_SRGGB10_1x10,
+		.u = {
+			.s = {
+				.fcfg_clk = 24.0f,
+				.ipi[0] = {
+					.active = 1,
+					.vcid = 0,
+					.embedded_data_en = 0,
+					.hsd_time = 0x10,
+					.line_event_selection = 1,
+					.en_video = 1,
+					.en_line_start = 0,
+					.en_null = 0,
+					.en_blanking = 0,
+					.en_embedded = 1,
+					.ipi_sync_event_mode = 1,
+				},
+				.ipi[1] = {
+					.active = 0,
+				},
+			},
+		},
+	},
+};
+
+csi2d_drv_params_t *load_sc450ai_dvp_csi2d_driver(void)
+{
+	return &sc450ai_dvp_csi2d_params;
+}

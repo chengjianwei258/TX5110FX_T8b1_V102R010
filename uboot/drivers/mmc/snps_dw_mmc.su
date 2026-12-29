@@ -1,0 +1,6 @@
+drivers/mmc/snps_dw_mmc.c:248:5:snps_dwmmc_getcd	8	static
+drivers/mmc/snps_dw_mmc.c:204:12:snps_dwmmc_ofdata_to_platdata	24	static
+drivers/mmc/snps_dw_mmc.c:329:12:snps_dwmmc_bind	8	static
+drivers/mmc/snps_dw_mmc.c:42:6:snps_dwmmc_clk_setup	144	static
+drivers/mmc/snps_dw_mmc.c:261:7:sd_pwr_gpio_init	32	static
+drivers/mmc/snps_dw_mmc.c:283:12:snps_dwmmc_probe	24	static

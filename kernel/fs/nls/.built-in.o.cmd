@@ -1,0 +1,1 @@
+cmd_fs/nls/built-in.o :=  rm -f fs/nls/built-in.o; /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-ar rcSTPD fs/nls/built-in.o fs/nls/nls_base.o fs/nls/nls_cp437.o fs/nls/nls_cp936.o fs/nls/nls_iso8859-1.o fs/nls/nls_utf8.o 

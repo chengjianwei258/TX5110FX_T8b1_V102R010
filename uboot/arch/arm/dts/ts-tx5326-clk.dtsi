@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * dts file for tsingmicro dt53
+ *
+ * Copyright 2022 Beijing Tsingmicro Intelligent Technology Co.,Ltd.
+ *
+ */
+
+#include <dt-bindings/clock/xlnx-zynqmp-clk.h>
+#include <dt-bindings/clock/ts-tx5326-clk.h>
+/ {
+	fpga_pll1_1: fpga_pll1_1 {
+		u-boot,dm-pre-reloc;
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <7379713>;
+		/* clock-frequency = <20000000>; */
+		clock-accuracy = <100>;
+	};
+
+	osc24m: osc24m_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <24000000>;
+		clock-accuracy = <100>;
+	};
+
+	ts_clk: tx536-clock-controller {
+		reg = <0x0 0xF038A000 0x0 0x1000>;
+		reg-io-width = <4>;
+		#clock-cells = <1>;
+		compatible = "ts,ts-common-clk";
+		clocks = <&osc24m>;
+	};
+
+};
+
+&otpc {
+    clocks = <&ts_clk TS_CLK_TX5326_OTPC_APB_CLK>;
+    clock-names = "otpc_pclk";
+};
+
+&gpio0 {
+	clocks = <&ts_clk TS_CLK_TX5326_GPIO_APB_CLK>;
+    clock-names = "gpio_pclk";
+};
+
+&gpio1 {
+	clocks = <&ts_clk TS_CLK_TX5326_GPIO_APB_CLK>;
+    clock-names = "gpio_pclk";
+};
+
+&qspi {
+    clocks = <&ts_clk TS_CLK_TX5326_QSPI_REF_CLK>, <&ts_clk TS_CLK_TX5326_QSPI_AHB_CLK>, <&ts_clk TS_CLK_TX5326_QSPI_APB_CLK>;
+    clock-names = "qspi_ref_clk_mux", "qspi_ahb_clk_icg", "qspi_apb_clk_icg";
+
+	assigned-clocks = <&ts_clk TS_CLK_TX5326_QSPI_REF_CLK>;
+	assigned-clock-parents = <&ts_clk TS_CLK_TX5326_PLL0>;
+	assigned-clock-rates = <250000000>;
+};
+
+&sdhci0 {
+	clocks = <&ts_clk TS_CLK_TX5326_SDIO0_CARD_CLK>, <&ts_clk TS_CLK_TX5326_SDIO0_CARD_CLK>, <&ts_clk TS_CLK_TX5326_SDIO0_CARD_CLK>, <&ts_clk TS_CLK_TX5326_SDIO0_AHB_CLK>;
+	clock-names = "ciu", "siu", "diu", "hiu";
+	assigned-clocks = <&ts_clk TS_CLK_TX5326_SDIO0_CARD_CLK>;
+	assigned-clock-parents = <&ts_clk TS_CLK_TX5326_PLL0>;
+	assigned-clock-rates = <200000000>;
+};
+
+&sdhci1 {
+	clocks = <&ts_clk TS_CLK_TX5326_SDIO1_CARD_CLK>, <&ts_clk TS_CLK_TX5326_SDIO1_CARD_CLK>, <&ts_clk TS_CLK_TX5326_SDIO1_CARD_CLK>, <&ts_clk TS_CLK_TX5326_SDIO1_AHB_CLK>;
+	clock-names = "ciu", "siu", "diu", "hiu";
+	assigned-clocks = <&ts_clk TS_CLK_TX5326_SDIO1_CARD_CLK>;
+	assigned-clock-parents = <&ts_clk TS_CLK_TX5326_PLL0>;
+	assigned-clock-rates = <200000000>;
+};
+
+&uart0 {
+	clocks = <&fpga_pll1_1>;
+};

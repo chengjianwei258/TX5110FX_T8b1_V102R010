@@ -1,0 +1,10 @@
+cmd/switch_ospi.c:368:5:scd_gpio_to_iomux	0	static
+cmd/switch_ospi.c:427:5:scd_gpio_priv	24	static
+cmd/switch_ospi.c:452:5:scd_gpio_set_direction	40	static
+cmd/switch_ospi.c:482:5:scd_gpio_func_sel	40	static
+cmd/switch_ospi.c:505:5:scd_gpio_vol_sel	40	static
+cmd/switch_ospi.c:547:5:iomux_ospi_cfg	16	static
+cmd/switch_ospi.c:652:12:do_switch_1p8	8	static
+cmd/switch_ospi.c:665:12:do_switch_3p3	8	static
+cmd/switch_ospi.c:613:5:iomux_emmc_cfg	16	static
+cmd/switch_ospi.c:678:12:do_switch_emmc	8	static

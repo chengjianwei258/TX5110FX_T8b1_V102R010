@@ -1,0 +1,7 @@
+/* Generated automatically. */
+static const char configuration_arguments[] = "./configure --prefix=/data/liuwanpeng/for_dt56/buildroot/output/host --sysconfdir=/data/liuwanpeng/for_dt56/buildroot/output/host/etc --enable-static --target=arm-ts-linux-uclibcgnueabihf --with-sysroot=/data/liuwanpeng/for_dt56/buildroot/output/host/arm-ts-linux-uclibcgnueabihf/sysroot --enable-__cxa_atexit --with-gnu-ld --disable-libssp --disable-multilib --disable-decimal-float --with-gmp=/data/liuwanpeng/for_dt56/buildroot/output/host --with-mpc=/data/liuwanpeng/for_dt56/buildroot/output/host --with-mpfr=/data/liuwanpeng/for_dt56/buildroot/output/host --with-pkgversion='Buildroot -g4425ac88-dirty' --with-bugurl=http://bugs.buildroot.net/ --without-zstd --disable-libquadmath --disable-libquadmath-support --disable-libsanitizer --enable-tls --enable-plugins --enable-lto --enable-threads --without-isl --without-cloog --with-abi=aapcs-linux --with-cpu=cortex-a7 --with-fpu=vfpv4-d16 --with-float=hard --with-mode=thumb --enable-languages=c,c++ --with-build-time-tools=/data/liuwanpeng/for_dt56/buildroot/output/host/arm-ts-linux-uclibcgnueabihf/bin --enable-shared --enable-libgomp --with-mode=thumb";
+static const char thread_model[] = "posix";
+
+static const struct {
+  const char *name, *value;
+} configure_default_options[] = { { "abi", "aapcs-linux" }, { "cpu", "cortex-a7" }, { "float", "hard" }, { "mode", "thumb" }, { "fpu", "vfpv4-d16" }, { "tls", "gnu" } };

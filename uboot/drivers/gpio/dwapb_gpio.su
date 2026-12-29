@@ -1,0 +1,10 @@
+drivers/gpio/dwapb_gpio.c:92:12:dwapb_gpio_get_function	8	static
+drivers/gpio/dwapb_gpio.c:80:12:dwapb_gpio_set_value	16	static
+drivers/gpio/dwapb_gpio.c:73:12:dwapb_gpio_get_value	8	static
+drivers/gpio/dwapb_gpio.c:58:12:dwapb_gpio_direction_output	24	static
+drivers/gpio/dwapb_gpio.c:50:12:dwapb_gpio_direction_input	8	static
+drivers/gpio/dwapb_gpio.c:231:12:gpio_dwapb_remove	16	static
+drivers/gpio/dwapb_gpio.c:113:12:gpio_dwapb_reset	16	static
+drivers/gpio/dwapb_gpio.c:180:12:gpio_dwapb_bind	48	static
+drivers/gpio/dwapb_gpio.c:140:12:gpio_dwapb_clk_enable.isra	16	static
+drivers/gpio/dwapb_gpio.c:163:12:gpio_dwapb_probe	8	static

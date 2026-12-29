@@ -1,0 +1,2053 @@
+# 1 "arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-4gptzliguan.dts"
+# 1 "<built-in>"
+# 1 "<command-line>"
+# 1 "arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-4gptzliguan.dts"
+# 12 "arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-4gptzliguan.dts"
+/dts-v1/;
+
+# 1 "arch/arm/boot/dts/tsingmicro/ts-tx5110-4gptzliguan.dtsi" 1
+# 13 "arch/arm/boot/dts/tsingmicro/ts-tx5110-4gptzliguan.dtsi"
+# 1 "./scripts/dtc/include-prefixes/dt-bindings/interrupt-controller/arm-gic.h" 1
+# 9 "./scripts/dtc/include-prefixes/dt-bindings/interrupt-controller/arm-gic.h"
+# 1 "./scripts/dtc/include-prefixes/dt-bindings/interrupt-controller/irq.h" 1
+# 10 "./scripts/dtc/include-prefixes/dt-bindings/interrupt-controller/arm-gic.h" 2
+# 14 "arch/arm/boot/dts/tsingmicro/ts-tx5110-4gptzliguan.dtsi" 2
+# 1 "./scripts/dtc/include-prefixes/dt-bindings/gpio/gpio.h" 1
+# 15 "arch/arm/boot/dts/tsingmicro/ts-tx5110-4gptzliguan.dtsi" 2
+
+
+/ {
+ #address-cells = <1>;
+ #size-cells = <1>;
+
+ compatible = "tsingmicro,ts-tx5110";
+
+ interrupt-parent = <&gic>;
+
+ cpus {
+  #address-cells = <1>;
+  #size-cells = <0>;
+
+
+  cpu0: cpu@0 {
+   device_type = "cpu";
+   compatible = "arm,cortex-a7";
+   reg = <0x0>;
+
+   operating-points = <
+
+     816000 1000000
+   >;
+   clock-latency = <40000>;
+
+  };
+ };
+
+ amba {
+  compatible = "simple-bus";
+  #address-cells = <1>;
+  #size-cells = <1>;
+  ranges;
+  gic: interrupt-controller@f0610000 {
+   compatible = "arm,gic-400", "arm,cortex-a7-gic";
+   interrupt-controller;
+   reg = <0xf0611000 0x1000>,
+      <0xf0612000 0x2000>;
+      #interrupt-cells = <3>;
+      interrupt-parent = <&gic>;
+      interrupts = <1 9 0x304>;
+  };
+ };
+
+ timer {
+  compatible = "arm,armv7-timer";
+  arm,no-tick-in-suspend;
+  arm,cpu-registers-not-fw-configured;
+  interrupts = <1 13 ((((1 << (2)) - 1) << 8) | 4)>,
+     <1 14 ((((1 << (2)) - 1) << 8) | 4)>,
+     <1 11 ((((1 << (2)) - 1) << 8) | 4)>,
+     <1 10 ((((1 << (2)) - 1) << 8) | 4)>;
+  clock-frequency = <24000000>;
+ };
+
+ smu: syscon@0xf24e0000 {
+  compatible = "ts,tx5110-smu", "syscon";
+  reg = <0xf24e0000 0x1000>;
+ };
+
+ soc {
+  compatible = "simple-bus";
+  #address-cells = <1>;
+  #size-cells = <1>;
+  ranges;
+
+  pmu {
+   compatible = "arm,cortex-a7-pmu";
+   interrupts = <0 16 4>;
+  };
+  crgu: syscon@f1004000 {
+   compatible = "ts,tx5110-crgu", "syscon";
+   reg = <0xf1004000 0x1000>;
+  };
+
+  sysctl: syscon@f2440000 {
+   compatible = "ts,tx5110-sys", "syscon";
+   reg = <0xf2440000 0x1000>;
+  };
+
+  uart0: serial@f2449000 {
+   compatible = "snps,dw-apb-uart";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 26 4>;
+   reg = <0xf2449000 0x1000>;
+   reg-shift = <2>;
+   reg-io-width = <4>;
+  };
+
+  uart1: serial@f244a000 {
+   compatible = "snps,dw-apb-uart";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 25 4>;
+   reg = <0xf244a000 0x1000>;
+   reg-shift = <2>;
+  };
+
+  usart0: usi0-uart@f244e000 {
+   compatible = "ts,ts-usi-uart";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 23 4>;
+   reg = <0xf244e000 0x1000>;
+   clock-names = "usi_clk";
+   reg-shift = <2>;
+  };
+
+  usart1: usi1-uart@f244f000 {
+   compatible = "ts,ts-usi-uart";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 22 4>;
+   reg = <0xf244f000 0x1000>;
+   clock-names = "usi_clk";
+   reg-shift = <2>;
+  };
+
+  ui2c1: usi1-i2c@f244f000 {
+   compatible = "ts,ts-usi-i2c";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 22 4>;
+   reg = <0xf244f000 0x1000>;
+   clock-frequency = <100000>;
+   clock-names = "usi_clk";
+   #address-cells = <1>;
+   #size-cells = <0>;
+  };
+
+  ui2c0: usi0-i2c@f244e000 {
+   compatible = "ts,ts-usi-i2c";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 23 4>;
+   reg = <0xf244e000 0x1000>;
+   clock-frequency = <100000>;
+   clock-names = "usi_clk";
+   #address-cells = <1>;
+   #size-cells = <0>;
+  };
+
+  uspi0: usi0spi@f244e000 {
+   compatible = "ts,ts-spi";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 23 4>;
+   reg = <0xf244e000 0x1000>;
+  };
+
+  gmac0: ethernet0@f24a0000 {
+   compatible = "ts-tx5110,dwc-qos-ethernet-4.10";
+   interrupt-parent = <&gic>;
+   interrupts = <0 51 4>, <0 51 4>;
+   reg = <0xf24a0000 0x10000>;
+   #address-cells = <1>;
+   #size-cells = <0>;
+   snps,write-requests = <2>;
+   snps,read-requests = <16>;
+   snps,no-pbl-x8;
+   snps,txpbl = <8>;
+   snps,rxpbl = <2>;
+   ts,clkctl = <&crgu>;
+
+   status = "disabled";
+  };
+
+  gpio0: gpio@f2448000 {
+   #address-cells = <1>;
+   #size-cells = <0>;
+   compatible = "snps,dw-apb-gpio";
+   reg = <0xf2448000 0x1000>;
+   flag-master;
+
+   porta: gpio-controller@0 {
+    compatible = "snps,dw-apb-gpio-port";
+    gpio-controller;
+    #gpio-cells = <2>;
+    snps,nr-gpios = <32>;
+    reg = <0>;
+    interrupt-controller;
+    #interrupt-cells = <2>;
+    interrupt-parent = <&gic>;
+    interrupts = <0 50 4>;
+    gpio-ranges = <&pinctrl 0 0 32>;
+   };
+  };
+
+  gpio1: gpio@f2448400 {
+   #address-cells = <1>;
+   #size-cells = <0>;
+   compatible = "snps,dw-apb-gpio";
+   reg = <0xf2448400 0x400>;
+   flag-slave;
+   off = <0x400>;
+
+   portb: gpio-controller@0 {
+    compatible = "snps,dw-apb-gpio-port";
+    gpio-controller;
+    #gpio-cells = <2>;
+    snps,nr-gpios = <32>;
+    reg = <0>;
+    interrupt-controller;
+    #interrupt-cells = <2>;
+    interrupt-parent = <&gic>;
+    interrupts = <0 49 4>;
+    gpio-ranges = <&pinctrl 0 32 10>;
+   };
+  };
+
+  gpio2: aon-gpio {
+   compatible = "ts,aon-gpio-tx5112";
+   status = "disabled";
+   ts,smu = <&smu>;
+   reg = <0xf24e0000 0x1000>;
+   gpio-controller;
+   #gpio-cells = <2>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 51 4>;
+   interrupt-controller;
+   #interrupt-cells = <2>;
+  };
+
+  i2c0: i2c@f2444000 {
+   compatible = "snps,designware-i2c";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 44 4>;
+   reg = <0xf2444000 0x1000>;
+   clock-frequency = <400000>;
+   #address-cells = <1>;
+   #size-cells = <0>;
+   rx-depth = <16>;
+   tx-depth = <16>;
+  };
+
+  i2c1: i2c@f2445000 {
+   compatible = "snps,designware-i2c";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 43 4>;
+   reg = <0xf2445000 0x1000>;
+   clock-frequency = <400000>;
+   #address-cells = <1>;
+   #size-cells = <0>;
+   rx-depth = <16>;
+   tx-depth = <16>;
+  };
+
+  i2c2: i2c@f2446000 {
+   compatible = "snps,designware-i2c";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 42 4>;
+   reg = <0xf2446000 0x1000>;
+   clock-frequency = <400000>;
+   #address-cells = <1>;
+   #size-cells = <0>;
+   rx-depth = <16>;
+   tx-depth = <16>;
+  };
+
+  amr: amr@0xF23E0000 {
+   compatible = "ts,amr";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 52 1>;
+   reg = <0xF23E0000 0x1000>;
+  };
+
+  vpu_h265: vpu_h265@F24EC000 {
+   compatible = "ts,tx5112-h265";
+   reg = <0xF24EC000 0x1000>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 60 4>;
+   status = "disabled";
+  };
+
+  spi0: spi@f244d000 {
+   compatible = "snps,dw-apb-ssi";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 27 4>;
+   reg = <0xf244d000 0x1000>;
+   reg-io-width = <4>;
+   num-cs = <1>;
+   dmas = <&dwahbdma0 0x1 0 0 &dwahbdma0 0x0 0 0>;
+   dma-names = "tx", "rx";
+  };
+
+  rne_dma: rne_dma@f2200000 {
+   compatible = "ts,simple-bus-chip-rne-tx5110";
+   status = "disabled";
+   reg = <0xf2200000 0x1E0000>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 32 4>;
+  };
+
+
+
+  systimer0_0: systimer0_0@f1008000 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 8 4>;
+   reg = <0xf1008000 0x14>;
+   clocks = <&timer_low_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer0_1: systimer0_1@f1008014 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 9 4>;
+   reg = <0xf1008014 0x14>;
+   clocks = <&timer_low_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer0_2: systimer0_2@f1008028 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 10 4>;
+   reg = <0xf1008028 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer0_3: systimer0_3@f100803c {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 11 4 >;
+   reg = <0xf100803c 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer0_4: systimer0_4@f1008050 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 12 4>;
+   reg = <0xf1008050 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+  systimer0_5: systimer0_5@f1008064 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 13 4>;
+   reg = <0xf1008064 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer0_6: systimer0_6@f1008078 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 14 4>;
+   reg = <0xf1008078 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer0_7: systimer0_7@f100808c {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 15 4>;
+   reg = <0xf100808c 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer1_0: systimer1_0@f1007000 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 0 4>;
+   reg = <0xf1007000 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer1_1: systimer1_1@f1007014 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 1 4>;
+   reg = <0xf1007014 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer1_2: systimer1_2@f1007028 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 2 4>;
+   reg = <0xf1007028 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer1_3: systimer1_3@f100703c {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 3 4>;
+   reg = <0xf100703c 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer1_4: systimer1_4@f1007050 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 4 4>;
+   reg = <0xf1007050 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer1_5: systimer1_5@f1007064 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 5 4>;
+   reg = <0xf1007064 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer1_6: systimer1_6@f1007078 {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 6 4>;
+   reg = <0xf1007078 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  systimer1_7: systimer1_7@f100708c {
+   compatible = "snps,dw-apb-timer";
+   interrupt-parent = <&gic>;
+   interrupts = <0 7 4 >;
+   reg = <0xf100708c 0x14>;
+   clocks = <&timer_clk>, <&timer_pclk>;
+   clock-names = "timer", "pclk";
+   status = "disabled";
+  };
+
+  watchdog0: wdt_cpu@f1006000 {
+   compatible = "snps,dw-wdt";
+   status = "disabled";
+   clocks = <&wdt_clk>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 20 4>;
+   reg = <0xf1006000 0x1000>;
+   timeout-sec = <10>;
+  };
+
+  rtc: rtc@f24e4000 {
+   compatible = "ts,rtc";
+   status = "disabled";
+   reg = <0xf24e4000 0x1000>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 1 4>;
+   calibration = <0x8000>;
+  };
+
+  qspi: spi@f1000000 {
+   compatible = "cdns,qspi-nor", "tsm,qspi-nand";
+   status = "disabled";
+   #address-cells = <1>;
+   #size-cells = <1>;
+   reg = <0xf1000000 0x4000>,
+      <0xe0000000 0x8000000>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 36 4>;
+
+   cdns,fifo-depth = <256>;
+   cdns,fifo-width = <4>;
+   cdns,trigger-address = <0xe0000000>;
+
+
+   pinctrl-names = "default";
+   pinctrl-0 = <&qspi_pinctrl>;
+  };
+
+  dw_axi_dmac: dw_axi_dmac@f24d0000 {
+   compatible = "snps,axi-dma-1.01a";
+   status = "disabled";
+   reg = <0xf24d0000 0x10000>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 53 4>;
+   #dma-cells = <3>;
+   dma-channels = <2>;
+   dma-requests = <0>;
+   snps,dma-masters = <1>;
+   snps,data-width = <3>;
+   snps,block-size = <65536 65536>;
+   snps,priority = <0 1>;
+   snps,axi-max-burst-len = <4>;
+  };
+
+  dwahbdma0: dwahbdma0@f2100000 {
+   compatible = "snps,dma-spear1340-new";
+   reg = <0xf2100000 0x1000>;
+   interrupts = <0 46 4>;
+   status = "disabled";
+   dma-channels = <2>;
+   #dma-cells = <3>;
+   dma-requests = <16>;
+   chan_allocation_order = <1>;
+   chan_priority = <1>;
+   block_size = <3072>;
+   dma-masters = <2>;
+   data-width = <4 4>;
+   mem-master=<1>;
+   dev-master=<0>;
+  };
+
+  dwahbdma1: dwahbdma1@f2101000 {
+   compatible = "snps,dma-spear1340-new";
+   reg = <0xf2101000 0x1000>;
+   interrupts = <0 45 4>;
+   status = "disabled";
+   dma-channels = <2>;
+   #dma-cells = <3>;
+   dma-requests = <16>;
+   chan_allocation_order = <1>;
+   chan_priority = <1>;
+   block_size = <3072>;
+   dma-masters = <2>;
+   data-width = <4 4>;
+   mem-master=<1>;
+   dev-master=<0>;
+  };
+
+  hwacc: hwacc {
+   compatible = "ts,hwacc";
+   status = "disabled";
+
+
+   dmas = <&dw_axi_dmac 99 0 0>;
+   dma-names = "m2m";
+  };
+
+  pwm: pwm@f1009000 {
+   compatible = "pwm-ts";
+   status = "disabled";
+   reg = <0xf1009000 0x1000>;
+   clocks = <&misc_clk>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 33 4>;
+   pwm,channels = <12>;
+   pwm,max_period_us = <10000>;
+  };
+
+  sdhci0: mmc@f2102000 {
+   compatible = "snps,dw-mshc";
+   status = "disabled";
+   reg = <0xf2102000 0x1000>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 31 4>;
+
+  };
+
+  sdhci1: mmc@f2103000 {
+   compatible = "snps,dw-mshc";
+   status = "disabled";
+   reg = <0xf2103000 0x1000>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 30 4>;
+  };
+# 616 "arch/arm/boot/dts/tsingmicro/ts-tx5110-4gptzliguan.dtsi"
+  osr_ske: osr_ske@f2400000 {
+   compatible = "osr,osr-ske";
+   status = "disabled";
+   clocks = <&misc_clk>;
+            ts,sysctl = <&sysctl>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 29 4>;
+   reg = <0xf2400000 0x1000>;
+  };
+
+  motor_hor: motor_hor@0xf24e9000 {
+   compatible = "ts,tx-motor-hor";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 13 4>;
+  };
+
+  motor_ver: motor_ver@0xf24e9000 {
+   compatible = "ts,tx-motor-ver";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 14 4>;
+  };
+
+  usb0: usb0@0xf2000000 {
+   compatible = "snps,dwc2";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 24 4>;
+   reg = <0xf2000000 0x10000>;
+   dr_mode = "host";
+
+  };
+
+  adc: adc@0xf100A000{
+   compatible = "tsingmicro,ts-gpadc-5110";
+   status = "disabled";
+   interrupt-parent = <&gic>;
+   interrupts = <0 54 4>;
+   reg = <0xf100A000 0x1000>;
+   sysreg_addr = <0xf2440000>;
+  };
+
+  ocotp: ocotp@f100b000 {
+   compatible = "ts,ts-ocotp";
+   #address-cells = <1>;
+   #size-cells = <1>;
+   reg = <0xf100b000 0x10000>;
+  };
+
+  pdmic: pdmic@f2451000 {
+   compatible = "tsingmicro,ts-pdmic";
+   reg = <0xF2451000 0x1000>;
+   interrupts = <0 34 4>;
+   status = "disabled";
+  };
+
+  sys: sys {
+   compatible = "ts,sys";
+   status = "disabled";
+  };
+
+  mpp: mpp {
+   compatible = "ts,mpp";
+   status = "disabled";
+  };
+
+  vpe: vpe@0xf247E000 {
+   compatible = "ts,vpe_v4";
+   reg = <0xf247E000 0x2000>;
+            ts,crgu = <&crgu>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 21 4>;
+   status = "disabled";
+  };
+
+  i2s: i2s@0xf2450000 {
+   compatible = "ts-i2s,tx5110";
+   ts,crgu = <&crgu>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 41 4>;
+   reg = <0xf2450000 0x1000>;
+   status = "disabled";
+  };
+
+  ts_codec: ts_codec@f24e8000 {
+   compatible = "ts-codec,tx5110";
+   ts,sysctl = <&sysctl>;
+   ts,crgu = <&crgu>;
+   reg = <0xf24e8000 0x4000>;
+   interrupts = <0 61 4>;
+   status = "disabled";
+  };
+
+  hx280enc: vpu_h264@0xf24ed000 {
+   compatible = "ts,hx280enc";
+   reg = <0xf24ed000 0x10000>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 47 4>;
+   status = "disabled";
+  };
+
+  armcb_camera {
+   compatible = "armcb,camera";
+   vout-num=<2>;
+  };
+
+  armcb_stat {
+   compatible = "armcb,statistic";
+   stat-name = "armcb,ispstat";
+  };
+
+  isp: armcb_isp {
+   compatible = "armcb,isp-octob-cus0";
+   interrupt-parent = <&gic>;
+   interrupts = <0 62 4>;
+   pinctrl-names = "default";
+   pinctrl-0 = <&gpioa19_pinctrl &gpioa23_pinctrl>;
+   mipi0 = <&mipi_rx0>;
+   mipi1 = <&mipi_rx1>;
+   mipi_phy = <&mipi_rx_phy>;
+   mipi_mux = <&mipi_switch>;
+   irled_mst-gpios = <&porta 19 0>;
+   irled_slv-gpios = <&porta 23 0>;
+  };
+
+  armcb_ispmem {
+   compatible = "armcb,isp-mem";
+   ts,sysctl = <&sysctl>;
+
+   dmas = <&dw_axi_dmac 0x0 0 0>;
+   dma-names = "mdata";
+  };
+
+  mipi_rx0: mipi_rx0@0xf2470000 {
+   status = "okay";
+   compatible = "ts,mipi-rx0";
+   reg = <0xf2470000 0x1000>;
+   phy = <&mipi_rx_phy>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 39 4>;
+  };
+
+  mipi_rx1: mipi_rx1@0xf2471000 {
+   status = "okay";
+   compatible = "ts,mipi-rx1";
+   reg = <0xf2471000 0x1000>;
+   phy = <&mipi_rx_phy>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 38 4>;
+  };
+
+  mipi_rx_phy: mipi_phy@0xf2472000 {
+   compatible = "ts,mipi-rx-phy-inno";
+   reg = <0xf2472000 0x1000>;
+  };
+
+  mipi_switch: mipi_mux@0xf2474000 {
+   compatible = "ts,mipi-switch-ts";
+   reg = <0xf2474000 0x1000>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 37 4>;
+  };
+
+  lp_rtc: lp_rtc {
+   status = "disabled";
+   compatible = "ts,lp_rtc";
+   reg = <0xf24e0140 0x20>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 40 4>;
+   regoff-base = <0x00000000>;
+  };
+  ts_timer: ts_timer@f1008000 {
+   compatible = "ts,timer";
+   ts,sysctl = <&sysctl>;
+   reg = <0xf1008000 0x1000>;
+   interrupts = <0 20 4>,
+       <0 19 4>;
+
+
+  };
+  irproc: irproc@f24e6000 {
+   compatible = "ts,ts-irproc";
+   status = "disabled";
+   reg = <0xf24e6000 0x1000>;
+   interrupt-parent = <&gic>;
+   interrupts = <0 2 4>;
+  };
+  ts_sysconfig: ts_sysconfig@f0000000 {
+   compatible = "ts,sysconfig";
+   status = "disabled";
+  };
+
+  sram: sram@f4000000 {
+   compatible = "ts,sram";
+   reg = <0xf4000000 0xc000>;
+   status = "disabled";
+  };
+
+  pm: pm {
+   compatible = "ts,pm-v7";
+   status = "disabled";
+   suspend-pc = <0xf4007800>;
+   suspend-sp = <0xf4008980>;
+  };
+ };
+};
+# 15 "arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-4gptzliguan.dts" 2
+# 1 "arch/arm/boot/dts/tsingmicro/ts-tx5110-clk.dtsi" 1
+# 13 "arch/arm/boot/dts/tsingmicro/ts-tx5110-clk.dtsi"
+# 1 "./scripts/dtc/include-prefixes/dt-bindings/clock/ts-tx5110-clk.h" 1
+# 14 "arch/arm/boot/dts/tsingmicro/ts-tx5110-clk.dtsi" 2
+/ {
+ misc_clk: misc_clk {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <9216000>;
+ };
+
+ i2c_clk: i2c_clk {
+  compatible = "fixed-clock";
+  #clock-cells = <0x0>;
+  clock-frequency = <20000000>;
+ };
+
+ sata_clk: sata_clk {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <75000000>;
+ };
+
+ clk100: clk100 {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <100000000>;
+ };
+
+ clk600: clk600 {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <600000000>;
+ };
+
+ timer_low_clk: timer_low_clk {
+  compatible = "fixed-clock";
+  #clock-cells = <0x0>;
+  clock-frequency = <1000000>;
+ };
+
+ timer_clk: timer_clk {
+  compatible = "fixed-clock";
+  #clock-cells = <0x0>;
+  clock-frequency = <20000000>;
+ };
+
+ timer_pclk: timer_pclk {
+  compatible = "fixed-clock";
+  #clock-cells = <0x0>;
+  clock-frequency = <20000000>;
+ };
+
+ wdt_clk: wdt_clk {
+  compatible = "fixed-clock";
+  #clock-cells = <0x0>;
+  clock-frequency = <1000000>;
+ };
+
+ usi_clk: usi_clk {
+  compatible = "fixed-clock";
+  #clock-cells = <0x0>;
+  clock-frequency = <20000000>;
+ };
+ pxlclk: pxlclk {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <74250000>;
+ };
+
+ mclk: mclk {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <24000000>;
+ };
+
+ aclk: aclk {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <74250000>;
+ };
+
+ pclk: pclk {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <20000000>;
+ };
+
+ ai_ahb_clk: ai_ahb_clk {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <20000000>;
+  clock-accuracy = <100>;
+ };
+
+ ai_ddr_aclk: ai_ddr_aclk {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <40000000>;
+  clock-accuracy = <100>;
+ };
+ vi_apb_clk: vi_apb_clk{
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <10000000>;
+  clock-accuracy = <100>;
+ };
+
+ osc24m: osc24m_clk {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <24000000>;
+  clock-accuracy = <100>;
+ };
+
+ osc32k: osc32k_clk {
+  compatible = "fixed-clock";
+  #clock-cells = <0>;
+  clock-frequency = <32768>;
+  clock-accuracy = <100>;
+ };
+
+ ts_clk: TX5110-clock-controller {
+  compatible = "ts,ts-common-clk";
+  reg = <0xF1004000 0x1000>;
+  reg-io-width = <4>;
+  #clock-cells = <1>;
+  clocks = <&osc24m>;
+ };
+};
+
+&uart0 {
+ clock-names = "baudclk", "apb_pclk";
+ clocks = <&misc_clk &misc_clk>;
+};
+
+&uart1 {
+ clock-names = "baudclk", "apb_pclk";
+ clocks = <&ts_clk 103>, <&ts_clk 102>;
+
+ assigned-clocks = <&ts_clk 103>;
+ assigned-clock-parents = <&ts_clk 13>;
+ assigned-clock-rates = <48000000>;
+};
+
+&usart0 {
+
+ clocks = <&ts_clk 37>;
+ clock-names = "usi_clk";
+};
+
+&ui2c0 {
+ clocks = <&ts_clk 37>;
+ clock-names = "usi_clk";
+};
+
+&usart1 {
+ clocks = <&ts_clk 38>;
+ clock-names = "usi_clk";
+};
+
+&ui2c1 {
+ clocks = <&ts_clk 38>;
+ clock-names = "usi_clk";
+};
+
+&uspi0 {
+ clocks = <&ts_clk 37>;
+ clock-names = "usi_clk";
+};
+
+&gpio0 {
+ clocks = <&ts_clk 34>;
+ clock-names = "pclk";
+};
+
+&gpio1 {
+ clocks = <&ts_clk 34>;
+ clock-names = "pclk";
+};
+
+&i2c0 {
+ clocks = <&ts_clk 91>, <&ts_clk 90>;
+ clock-names = "icclk", "pclk";
+
+ assigned-clocks = <&ts_clk 91>;
+ assigned-clock-parents = <&ts_clk 13>;
+ assigned-clock-rates = <50000000>;
+};
+
+&i2c1 {
+ clocks = <&ts_clk 93>, <&ts_clk 92>;
+ clock-names = "icclk", "pclk";
+
+ assigned-clocks = <&ts_clk 93>;
+ assigned-clock-parents = <&ts_clk 13>;
+ assigned-clock-rates = <50000000>;
+};
+
+&i2c2 {
+ clocks = <&ts_clk 95>, <&ts_clk 94>;
+ clock-names = "icclk", "pclk";
+
+ assigned-clocks = <&ts_clk 95>;
+ assigned-clock-parents = <&ts_clk 13>;
+ assigned-clock-rates = <50000000>;
+};
+# 236 "arch/arm/boot/dts/tsingmicro/ts-tx5110-clk.dtsi"
+&sdhci0 {
+ clocks = <&ts_clk 131>, <&ts_clk 130>,
+    <&ts_clk 134>;
+ clock-names = "ciu","hiu", "smpl_clk";
+
+ assigned-clocks = <&ts_clk 131>;
+ assigned-clock-parents = <&ts_clk 1>;
+ assigned-clock-rates = <200000000>;
+};
+
+&sdhci1 {
+ clocks = <&ts_clk 133>, <&ts_clk 132>;
+ clock-names = "ciu","hiu";
+
+ assigned-clocks = <&ts_clk 133>;
+ assigned-clock-parents = <&ts_clk 1>;
+ assigned-clock-rates = <200000000>;
+
+};
+
+&pwm {
+ clocks = <&ts_clk 36>;
+ clock-names = "pwm_pclk";
+};
+
+&spi0 {
+ clocks = <&ts_clk 61>, <&ts_clk 60>;
+ clock-names = "ref_clk", "pclk";
+
+ assigned-clocks = <&ts_clk 61>;
+ assigned-clock-parents = <&ts_clk 10>;
+ assigned-clock-rates = <62000000>;
+};
+
+&watchdog0 {
+ clocks = <&ts_clk 35>, <&osc32k>;
+ clock-names = "pclk", "work_clk";
+};
+
+&pdmic {
+ clocks = <&ts_clk 120>, <&ts_clk 121>;
+ clock-names = "pdm_pclk", "pdm_mclk";
+};
+
+&qspi {
+ clocks = <&ts_clk 48>, <&ts_clk 47>,
+     <&ts_clk 46>;
+ clock-names = "ospi_refclk", "ospi_hclk", "ospi_pclk";
+
+ assigned-clocks = <&ts_clk 48>;
+ assigned-clock-parents = <&ts_clk 1>;
+ assigned-clock-rates = <500000000>;
+};
+
+&isp {
+ clocks = <&ts_clk 220>, <&ts_clk 212>,
+       <&ts_clk 221>, <&ts_clk 210>,
+       <&ts_clk 211>, <&ts_clk 232>;
+ clock-names = "sclk", "vi_ddr_aclk", "aclk", "vi_hclk", "vi_pclk", "isp_vpe";
+
+ assigned-clocks = <&ts_clk 220>, <&ts_clk 221>,
+       <&ts_clk 210>, <&ts_clk 212>;
+ assigned-clock-parents = <&ts_clk 210>, <&ts_clk 212>;
+ assigned-clock-rates = <0>, <0>, <200000000>, <400000000>;
+};
+
+&ts_timer{
+ clocks = <&ts_clk 70>, <&ts_clk 75>,
+    <&ts_clk 76>;
+ clock-names = "tmr0_pclk", "tmr0_t7clk","tmr0_t8clk";
+
+ assigned-clocks = <&ts_clk 75>, <&ts_clk 76>;
+ assigned-clock-rates = <50000000>, <50000000>;
+};
+&mipi_rx0 {
+ clocks = <&ts_clk 240>, <&ts_clk 244>;
+ clock-names = "rx0_pclk", "rx0_pixclk0";
+};
+
+&mipi_rx1 {
+ clocks = <&ts_clk 241>, <&ts_clk 245>;
+ clock-names = "rx1_pclk", "rx1_pixclk";
+};
+
+&mipi_rx_phy {
+ clocks = <&ts_clk 243>;
+ clock-names = "phy_pclk";
+};
+
+&mipi_switch {
+ clocks = <&ts_clk 246>, <&ts_clk 242>;
+ clock-names = "switch_cclk", "switch_pclk";
+};
+
+&ts_codec {
+ clocks = <&ts_clk 50>, <&ts_clk 51>,
+    <&ts_clk 52>, <&ts_clk 53>,
+    <&ts_clk 54>;
+ clock-names = "aud_codec_ahb_clk","dac_cclk","dac_pbclk", "adc_cclk","ed_tmr_strb";
+};
+
+&vpe {
+ clocks = <&ts_clk 230>, <&ts_clk 231>,
+       <&ts_clk 233>;
+ clock-names = "vpe_hclk","vpe_aclk", "vpe_cclk";
+
+ assigned-clocks = <&ts_clk 233>;
+ assigned-clock-rates = <400000000>;
+};
+
+&osr_ske {
+ clocks = <&ts_clk 43>;
+};
+
+&dwahbdma0 {
+ clocks = <&ts_clk 40>;
+};
+
+&dwahbdma1 {
+ clocks = <&ts_clk 41>;
+};
+
+&dw_axi_dmac {
+ clocks = <&ts_clk 45>, <&ts_clk 44>;
+ clock-names = "axi", "ahb";
+};
+
+&usb0 {
+ clocks = <&ts_clk 140>, <&ts_clk 141>;
+ clock-names = "otg", "phy_clk";
+
+ assigned-clocks = <&ts_clk 141>;
+
+
+ assigned-clock-parents = <&ts_clk 0>;
+ assigned-clock-rates = <24000000>;
+
+};
+
+&i2s {
+ clocks = <&ts_clk 110>, <&ts_clk 112>,
+    <&ts_clk 111>, <&ts_clk 113>;
+ clock-names = "pclk","mclk","oclk","oclk_en";
+};
+# 388 "arch/arm/boot/dts/tsingmicro/ts-tx5110-clk.dtsi"
+&amr {
+  clocks = <&ts_clk 190>, <&ts_clk 191>,
+     <&ts_clk 192>, <&ts_clk 170>, <&ts_clk 171>;
+  clock-names = "amr_hclk","amr_aclk","amr_cclk","ai_aclk","ai_hclk";
+
+  assigned-clocks = <&ts_clk 192>;
+  assigned-clock-rates = <500000000>;
+};
+
+&adc {
+ clocks = <&ts_clk 31>;
+ clock-names = "adc_pclk";
+};
+
+&ocotp {
+ clocks = <&ts_clk 30>;
+ clock-names = "otpc_pclk";
+};
+
+&hx280enc {
+ clocks = <&ts_clk 200>, <&ts_clk 201>, <&ts_clk 170>, <&ts_clk 171>;
+ clock-names = "h264_aclk", "h264_pclk", "ai_aclk", "ai_hclk";
+
+
+
+
+
+};
+
+&rne_dma {
+ clocks = <&ts_clk 181>,
+    <&ts_clk 182>,
+    <&ts_clk 184>,
+    <&ts_clk 180>,
+    <&ts_clk 183>;
+ clock-names = "rne_aclk", "rne_cclk", "rne_ai_aclk", "rne_hclk", "cgra_clk";
+
+ assigned-clocks = <&ts_clk 182>, <&ts_clk 184>;
+ assigned-clock-parents = <&ts_clk 2>, <&ts_clk 1>;
+ assigned-clock-rates = <614400000>, <400000000>;
+};
+# 16 "arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-4gptzliguan.dts" 2
+# 1 "arch/arm/boot/dts/tsingmicro/ts-tx5110-reset.dtsi" 1
+
+
+
+
+
+
+
+# 1 "./scripts/dtc/include-prefixes/dt-bindings/reset/ts-tx5110-resets.h" 1
+# 9 "arch/arm/boot/dts/tsingmicro/ts-tx5110-reset.dtsi" 2
+
+/ {
+ ts_reset: reset-controller {
+  compatible = "ts,tx5110-reset";
+  reg = <0xF1004000 0x1000>;
+  #reset-cells = <1>;
+ };
+};
+
+&isp {
+ resets = <&ts_reset 87>,
+  <&ts_reset 86>,
+  <&ts_reset 85>;
+ reset-names = "isp_core", "isp_axi", "isp_ahb";
+};
+
+&qspi {
+ resets = <&ts_reset 24>,
+    <&ts_reset 25>,
+    <&ts_reset 26>;
+ reset-names = "ospi_apb", "ospi_ahb", "ospi_ref";
+};
+
+&gmac0 {
+ resets = <&ts_reset 61>;
+ reset-names = "stmmaceth";
+};
+
+&amr {
+ resets = <&ts_reset 77>,
+    <&ts_reset 78>,
+    <&ts_reset 79>;
+ reset-names = "amr_ahb", "amr_axi", "amr_core";
+};
+
+&pdmic {
+ resets = <&ts_reset 47>,
+    <&ts_reset 48>;
+ reset-names = "pdm_apb", "pdm_core";
+};
+
+&usb0 {
+ resets = <&ts_reset 20>,
+    <&ts_reset 21>;
+ reset-names = "usbahb", "usbphy";
+};
+
+&adc {
+ resets = <&ts_reset 9>;
+ reset-names = "adc";
+};
+
+&ocotp {
+ resets = <&ts_reset 8>;
+ reset-names = "ts_otpc";
+};
+
+&dwahbdma0 {
+ resets = <&ts_reset 16>;
+ reset-names = "ahb_dma";
+};
+
+&dwahbdma1 {
+ resets = <&ts_reset 17>;
+ reset-names = "ahb_dma";
+};
+
+&watchdog0 {
+ resets = <&ts_reset 13>, <&ts_reset 14>;
+ reset-names = "wdt_apb", "wdt_tick";
+};
+# 17 "arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-4gptzliguan.dts" 2
+# 1 "arch/arm/boot/dts/tsingmicro/ts-tx5110-4gptzliguan-pinctrl.dtsi" 1
+# 12 "arch/arm/boot/dts/tsingmicro/ts-tx5110-4gptzliguan-pinctrl.dtsi"
+# 1 "./scripts/dtc/include-prefixes/dt-bindings/pinctrl/pinctrl-ts-tx5110.h" 1
+# 13 "arch/arm/boot/dts/tsingmicro/ts-tx5110-4gptzliguan-pinctrl.dtsi" 2
+/ {
+        pinctrl: pinctrl@f0000000 {
+            compatible = "ts,ts-pinctrl-tx5110";
+            status = "okay";
+            reg = <0xf0000000 0x1000000>;
+            ts,npins = <38>;
+
+   uart1 {
+    uart1_pinctrl: uart1_grp {
+     ts,pins = <20 21>;
+     mux,val = <1>;
+     function = "uart1";
+     groups = "uart1_grp";
+    };
+   };
+
+            i2c2 {
+                i2c2_pinctrl_0: i2c2_grp_0 {
+                    ts,pins = <10 11>;
+                    mux,val = <0>;
+                    function = "i2c2";
+                    groups = "i2c2_grp_0";
+                    voltage-set-1v8;
+                };
+            };
+
+    gpioa21 {
+    gpioa21_pinctrl: gpioa21_grp {
+     ts,pins = <21>;
+     mux,val = <5>;
+     function = "gpioa21";
+     groups = "gpioa21_grp";
+    };
+   };
+
+            i2c1 {
+                i2c1_pinctrl_0: i2c1_grp_0 {
+                    ts,pins = <0 1>;
+                    mux,val = <2>;
+                    function = "i2c1";
+                    groups = "i2c1_grp_0";
+                };
+            };
+
+   usb0 {
+    usb_pinctrl: usb_grp {
+     ts,pins = <25>;
+     mux,val = <5>;
+     function = "usb0";
+     groups = "usb_grp";
+    };
+   };
+
+            mac0 {
+
+                mac0_pinctrl0: mac0_grp_0 {
+                    ts,pins = <0 2 3 4 5 6 7>;
+                    mux,val = <0>;
+                    function = "mac0";
+                    groups = "mac0_grp_0";
+                };
+
+                mac0_pinctrl1: mac0_grp_1 {
+                    ts,pins = <24 25>;
+                    mux,val = <3>;
+                    function = "mac0";
+                    groups = "mac0_grp_1";
+                };
+                mac0_rst_pinctrl: mac0_grp_rst {
+                    ts,pins = <22>;
+                    mux,val = <5>;
+                    function = "mac0";
+                    groups = "mac0_grp_rst";
+                };
+            };
+
+            spi0 {
+                spi0_pinctrl: spi0_grp {
+                    ts,pins = <22 24 25>;
+                    mux,val = <1>;
+                    function = "spi0";
+                    groups = "spi0_grp";
+                };
+            };
+
+            gpioa30 {
+                gpioa30_pinctrl: gpioa30_grp {
+                    ts,pins = <33>;
+                    mux,val = <5>;
+                    function = "gpioa30";
+                    groups = "gpioa30_grp";
+                };
+            };
+
+            emmc0 {
+                emmc0_pinctrl: emmc0_grp {
+                    ts,pins = <26 27 28 29 30 31>;
+                    mux,val = <1>;
+                    function = "emmc0";
+                    groups = "emmc0_grp";
+                };
+            };
+
+            emmc1 {
+                emmc1_pinctrl: emmc1_grp {
+                    ts,pins = <32 33 34 35 36 37>;
+                    mux,val = <0>;
+                    function = "emmc1";
+                    groups = "emmc1_grp";
+                };
+            };
+
+            mshc1 {
+    mshc1_pinctrl: mshc1_grp {
+     ts,pins = <25>;
+     mux,val = <5>;
+     function = "mshc1";
+     groups = "mshc1_grp";
+    };
+   };
+
+            qspi {
+                qspi_pinctrl: qspi_grp {
+                    ts,pins = <26 27 28 29 30 31>;
+                    mux,val = <0>;
+                    function = "qspi";
+                    groups = "qspi_grp";
+                };
+            };
+
+   gpioa0 {
+                gpioa0_pinctrl: gpioa0_grp {
+                    ts,pins = <0>;
+                    mux,val = <5>;
+                    function = "gpioa0";
+                    groups = "gpioa0_grp";
+                };
+            };
+
+   gpioa1 {
+                gpioa1_pinctrl: gpioa1_grp {
+                    ts,pins = <1>;
+                    mux,val = <5>;
+                    function = "gpioa1";
+                    groups = "gpioa1_grp";
+                };
+            };
+
+   gpioa2 {
+                gpioa2_pinctrl: gpioa2_grp {
+                    ts,pins = <2>;
+                    mux,val = <5>;
+                    function = "gpioa2";
+                    groups = "gpioa2_grp";
+                };
+            };
+
+   gpioa12 {
+                gpioa12_pinctrl: gpioa12_grp {
+                    ts,pins = <12>;
+                    mux,val = <5>;
+                    function = "gpioa12";
+                    groups = "gpioa12_grp";
+                };
+            };
+
+   gpioa14 {
+                gpioa14_pinctrl: gpioa14_grp {
+                    ts,pins = <14>;
+                    mux,val = <5>;
+                    function = "gpioa14";
+                    groups = "gpioa14_grp";
+                };
+            };
+
+            gpioa15 {
+                gpioa15_pinctrl: gpioa15_grp {
+                    ts,pins = <15>;
+                    mux,val = <5>;
+                    function = "gpioa15";
+                    groups = "gpioa15_grp";
+                };
+            };
+
+    gpioa18 {
+                gpioa18_pinctrl: gpioa18_grp {
+                    ts,pins = <18>;
+                    mux,val = <5>;
+                    function = "gpioa18";
+                    groups = "gpioa18_grp";
+                };
+            };
+
+            gpioa19 {
+                gpioa19_pinctrl: gpioa19_grp {
+                    ts,pins = <19>;
+                    mux,val = <5>;
+                    function = "gpioa19";
+                    groups = "gpioa19_grp";
+                };
+            };
+
+            gpioa22 {
+                gpioa22_pinctrl: gpioa22_grp {
+                    ts,pins = <22>;
+                    mux,val = <5>;
+                    function = "gpioa22";
+                    groups = "gpioa22_grp";
+                };
+            };
+
+            gpioa23 {
+                gpioa23_pinctrl: gpioa23_grp {
+                    ts,pins = <23>;
+                    mux,val = <5>;
+                    function = "gpioa23";
+                    groups = "gpioa23_grp";
+                };
+            };
+
+    gpioa24 {
+                gpioa24_pinctrl: gpioa24_grp {
+                    ts,pins = <24>;
+                    mux,val = <5>;
+                    function = "gpioa24";
+                    groups = "gpioa24_grp";
+                    bias-pull-down;
+                };
+            };
+
+            gpioa26 {
+                gpioa26_pinctrl: gpioa26_grp {
+                    ts,pins = <26>;
+                    mux,val = <5>;
+                    function = "gpioa26";
+                    groups = "gpioa26_grp";
+                    bias-pull-down;
+
+                };
+            };
+
+            gpioa27 {
+                gpioa27_pinctrl: gpioa27_grp {
+                    ts,pins = <27>;
+                    mux,val = <5>;
+                    function = "gpioa27";
+                    groups = "gpioa27_grp";
+                    bias-pull-up;
+                };
+            };
+
+            gpioa20 {
+                gpioa20_pinctrl: gpioa20_grp {
+                    ts,pins = <20>;
+                    mux,val = <5>;
+                    function = "gpioa20";
+                    groups = "gpioa20_grp";
+                };
+            };
+
+            chip_out0 {
+                chip_out0_pinctrl: chip_out0_grp {
+                    ts,pins = <15>;
+                    mux,val = <2>;
+                    function = "chip_out0";
+                    groups = "chip_out0_grp";
+                };
+            };
+
+            chip_out1 {
+                chip_out1_pinctrl: chip_out1_grp {
+                    ts,pins = <13>;
+                    mux,val = <4>;
+                    function = "chip_out1";
+                    groups = "chip_out1_grp";
+                };
+            };
+
+            usi0 {
+                usi0_pinctrl: usi0_grp {
+                    ts,pins = <34 35 37>;
+                    mux,val = <1>;
+                    function = "usi0";
+                    groups = "usi0_grp";
+                };
+            };
+
+            usi1 {
+                usi1_pinctrl: usi1_grp {
+                    ts,pins = <8 9>;
+                    mux,val = <2>;
+                    function = "usi1";
+                    groups = "usi1_grp";
+                };
+            };
+
+    gpioa8 {
+                gpioa8_pinctrl: gpioa8_grp {
+                    ts,pins = <8>;
+                    mux,val = <5>;
+                    function = "gpioa8";
+                    groups = "gpioa8_grp";
+                };
+            };
+
+            gpioa9 {
+                gpioa9_pinctrl: gpioa9_grp {
+                    ts,pins = <9>;
+                    mux,val = <5>;
+                    function = "gpioa9";
+                    groups = "gpioa9_grp";
+                };
+            };
+
+            pwm0{
+                pwm0_pinctrl:pwm0_grp{
+                    ts,pins = <18>;
+                    mux,val = <2>;
+                    function = "pwm0";
+                    groups = "pwm0_grp";
+                };
+            };
+
+   pwm1{
+                pwm1_pinctrl:pwm1_grp{
+                    ts,pins = <19>;
+                    mux,val = <2>;
+                    function = "pwm1";
+                    groups = "pwm1_grp";
+                };
+            };
+
+    pwm2{
+                pwm2_pinctrl:pwm2_grp{
+                    ts,pins = <22>;
+                    mux,val = <3>;
+                    function = "pwm2";
+                    groups = "pwm2_grp";
+                };
+            };
+
+   pwm3{
+                pwm3_pinctrl:pwm3_grp{
+                    ts,pins = <23>;
+                    mux,val = <3>;
+                    function = "pwm3";
+                    groups = "pwm3_grp";
+                };
+            };
+
+            pdmic {
+                pdmic_pinctrl_0: pdmic_grp_0 {
+                    ts,pins = <18 19>;
+                    mux,val = <1>;
+                    function = "pdmic";
+                    groups = "pdmic_grp_0";
+                };
+            };
+
+            i2s {
+    i2s_pinctrl_1: i2s_grp_1 {
+     ts,pins = <32 33 34 35>;
+     mux,val = <2>;
+     function = "i2s";
+     groups = "i2s_grp_1";
+    };
+                i2s_pinctrl_2: i2s_grp_2 {
+     ts,pins = <14>;
+     mux,val = <4>;
+     function = "i2s";
+     groups = "i2s_grp_2";
+    };
+   };
+
+        };
+};
+# 18 "arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-4gptzliguan.dts" 2
+
+/ {
+ model = "TS TX5110CV206";
+ compatible = "tsingmicro,ts-tx5110";
+
+ aliases {
+  sd0 = &sdhci1;
+  serial0 = &uart0;
+ };
+
+ chosen {
+
+
+
+        bootargs = "console=ttyS0,115200n8 initrd=0xc2000000,4M root=/dev/ram0 rw rootfstype=ext4 ignore_loglevel earlycon";
+
+
+
+
+  stdout-path = "serial0:115200";
+ };
+
+ sound {
+  status = "disabled";
+  compatible = "ts-es8388,tx5110";
+  model = "ts-audio-es8388";
+  i2s-controller = <&i2s>;
+  audio-codec = <&codec>;
+
+ };
+
+ memory@0 {
+  device_type = "memory";
+  reg = <0x0 0x04000000>;
+ };
+ reserved-memory {
+  #address-cells = <1>;
+  #size-cells = <1>;
+  ranges;
+
+  linux,cma {
+   compatible = "shared-dma-pool";
+   reusable;
+   reg = <0x01E00000 0x02200000>;
+   linux,cma-default;
+  };
+  pm_reserved: pm_reserved@0 {
+   reg = <0x00000000 0x1000>;
+   no-map;
+  };
+ };
+
+ timer_motor_xtm5808: timer_motor_xtm5808 {
+  compatible = "ts,timer_motor_xtm5808";
+  model = "timer_motor_xtm5808";
+  status = "disabled";
+ };
+};
+
+&i2s {
+ status = "disabled";
+ dmas = <&dwahbdma0 0x3 1 1 &dwahbdma0 0x2 1 0>;
+ dma-names = "tx", "rx";
+ pinctrl-names = "default";
+ pinctrl-0 = <&i2s_pinctrl_1>, <&i2s_pinctrl_2>;
+};
+
+&systimer0_0 {
+ status = "disabled";
+};
+
+&systimer0_1 {
+ status = "disabled";
+};
+
+&systimer1_0 {
+ status = "disabled";
+};
+
+&systimer1_1 {
+ status = "disabled";
+};
+
+&uart0 {
+ status = "okay";
+};
+
+&uart1 {
+ pinctrl-names = "default";
+ pinctrl-0 = <&uart1_pinctrl>;
+ status = "okay";
+};
+
+&gpio0 {
+ pinctrl-names = "default";
+ pinctrl-0 = <&gpioa0_pinctrl &gpioa1_pinctrl &gpioa2_pinctrl &gpioa12_pinctrl &gpioa14_pinctrl &gpioa15_pinctrl &gpioa24_pinctrl>;
+ status = "okay";
+};
+
+&gpio1 {
+ pinctrl-names = "default";
+
+ status = "okay";
+};
+
+&usart0 {
+ status = "disabled";
+ pinctrl-names = "default";
+ pinctrl-0 = <&usi0_pinctrl>;
+};
+# 149 "arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-4gptzliguan.dts"
+&rne_dma {
+ status = "okay";
+};
+
+&uspi0 {
+ status = "disabled";
+ #address-cells = <0x1>;
+ #size-cells = <0x0>;
+ pinctrl-names = "default";
+ pinctrl-0 = <&usi0_pinctrl &gpioa9_pinctrl>;
+ uspics-gpios = <&porta 9 0>;
+ uspi0_flash0:w25q64@00 {
+  status = "disabled";
+  compatible = "winbond,w25q64","jedec,spi-nor";
+  reg = <0>;
+  spi-max-frequency = <8000000>;
+  #address-cells = <1>;
+  #size-cells = <1>;
+  partition@usi2spi-test0{
+   label = "test0";
+   reg = <0x0 0x800000>;
+  };
+
+ };
+};
+
+&gmac0 {
+ status = "disabled";
+ phy-handle = <&phy0>;
+ phy-mode = "rmii";
+ pinctrl-names = "default";
+ pinctrl-0 = <&mac0_pinctrl0>, <&mac0_pinctrl1>, <&mac0_rst_pinctrl>;
+ phy-reset-gpios = <&porta 22 1>;
+ mdio {
+  #address-cells = <0x1>;
+  #size-cells = <0x0>;
+  phy0: phy@0 {
+   compatible = "ethernet-phy-ieee802.3-c22";
+   device_type = "ethernet-phy";
+   reg = <0x3>;
+  };
+ };
+};
+
+&i2c2 {
+ status = "okay";
+ pinctrl-names = "default";
+ pinctrl-0 = <&i2c2_pinctrl_0>;
+ cam0: imgsensor0@30 {
+  compatible = "image,sensor0";
+  reg = <0x30>;
+  pinctrl-names = "default";
+  pinctrl-0 = <&chip_out1_pinctrl>, <&gpioa8_pinctrl>;
+  rst-gpios = <&porta 8 0>;
+
+  clocks = <&ts_clk 251>;
+  clock-names = "mclk";
+  assigned-clocks = <&ts_clk 251>;
+  assigned-clock-rates = <24000000>;
+ };
+
+ cam1: imgsensor0@32 {
+  compatible = "image,sensor1";
+  reg = <0x32>;
+  pinctrl-names = "default";
+  pinctrl-0 = <&gpioa9_pinctrl>;
+  clocks = <&ts_clk 251>;
+  clock-names = "mclk";
+  rst-gpios = <&porta 9 0>;
+ };
+
+ codec: es8388@11 {
+  compatible = "everest,es8388";
+  clocks = <&misc_clk>;
+  reg = <0x11>;
+ };
+};
+# 242 "arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-4gptzliguan.dts"
+&ui2c0 {
+ status = "disabled";
+ pinctrl-names = "default";
+ pinctrl-0 = <&usi0_pinctrl>;
+
+
+
+
+
+};
+
+&vpu_h265 {
+ status = "disabled";
+};
+
+&hx280enc {
+ status = "okay";
+};
+&qspi {
+ status = "okay";
+ page-size = <256>;
+ block-size = <16>;
+ #address-cells = <1>;
+ #size-cells = <0>;
+# 317 "arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-4gptzliguan.dts"
+ flash0: giga0@0 {
+  reg = <0>;
+  compatible = "cdns,qspi-nor";
+  cdns,read-delay = <2>;
+  cdns,tshsl-ns = <40>;
+  cdns,tsd2d-ns = <50>;
+  cdns,tchsh-ns = <3>;
+  cdns,tslch-ns = <4>;
+  spi-max-frequency = <25000000>;
+  #address-cells = <1>;
+  #size-cells = <1>;
+  spi-rx-bus-width = <4>;
+  spi-tx-bus-width = <4>;
+ };
+
+};
+
+&sdhci1 {
+ status = "okay";
+ max-frequency = <25000000>;
+ no-1-8-v;
+ bus-width = <4>;
+ cap-sd-highspeed;
+ pinctrl-names = "default";
+ pinctrl-0 = <&mshc1_pinctrl &emmc1_pinctrl>;
+ card-detect-delay = <200>;
+ cd-gpios = <&porta 25 1>;
+};
+
+
+&spi0 {
+ status = "disabled";
+ #address-cells = <1>;
+ #size-cells = <0>;
+ pinctrl-names = "default";
+ pinctrl-0 = <&spi0_pinctrl &gpioa30_pinctrl>;
+ cs-gpios = <&porta 30 1>;
+ spi0_flash0: wnbnd0@0 {
+  compatible = "jedec,spi-nor";
+  spi-max-frequency = <1000000>;
+  reg = <0>;
+  #address-cells = <1>;
+  #size-cells = <1>;
+  partition@spi-test0{
+   label = "test0";
+   reg = <0x0 0x800000>;
+  };
+ };
+};
+
+&watchdog0 {
+ status = "okay";
+};
+
+&pwm {
+ status = "okay";
+ pinctrl-names = "default";
+
+ pinctrl-0 = <&pwm0_pinctrl &pwm2_pinctrl>;
+};
+
+&rtc {
+ status = "disabled";
+};
+
+&osr_ske {
+ status = "okay";
+};
+
+&lp_rtc {
+ status = "okay";
+};
+
+
+&hwacc {
+ status = "okay";
+};
+
+&dwahbdma0 {
+ status = "okay";
+};
+
+&dwahbdma1 {
+ status = "okay";
+};
+
+&dw_axi_dmac {
+ status = "okay";
+};
+
+&hwacc {
+ status = "okay";
+};
+
+
+&pdmic {
+ status = "disabled";
+ pinctrl-names = "default";
+ pinctrl-0 = <&pdmic_pinctrl_0>;
+ ts,model = "PDMIC @ tsm-tx5110";
+ ts,mic-min-freq = <1024000>;
+ ts,mic-max-freq = <3072000>;
+ ts,mic-offset = <0x0>;
+ dmas = <&dwahbdma1 0x0 1 0>;
+ dma-names = "rx";
+};
+
+&sys {
+ status = "okay";
+};
+
+&mpp {
+ status = "okay";
+};
+
+&vpe {
+ status = "okay";
+};
+
+&usb0 {
+ status = "okay";
+ pinctrl-names = "default";
+
+
+};
+
+&ocotp {
+ status = "okay";
+};
+
+&adc {
+ status = "okay";
+};
+
+&ts_sysconfig {
+ status = "okay";
+};
+
+&amr {
+ status = "okay";
+};
+
+&ts_codec {
+ status = "okay";
+ ts,model = "ts-codec";
+ dmas = <&dwahbdma1 0xb 1 1 &dwahbdma1 0xa 1 0>;
+ dma-names = "tx","rx";
+
+
+
+};
+
+&timer_motor_xtm5808 {
+ status = "okay";
+ clocks = <&ts_clk 70>, <&ts_clk 71>;
+ clock-names ="pclk","timer";
+ assigned-clocks=<&ts_clk 71>;
+ assigned-clock-rates=<24000000>;
+ interrupt-parent =<&gic>;
+ interrupts=<0 10 4>;
+};
+
+&pm {
+ memory-region = <&pm_reserved>;
+ sleep-gpio = <3>;
+ status = "okay";
+};
+
+&sram {
+ status = "okay";
+};

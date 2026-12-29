@@ -1,0 +1,1 @@
+cmd_crypto/crypto.o := rm -f crypto/crypto.o; /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-ar rcSTPD crypto/crypto.o crypto/api.o crypto/cipher.o crypto/compress.o crypto/memneq.o

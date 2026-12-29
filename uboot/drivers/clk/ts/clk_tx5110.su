@@ -1,0 +1,9 @@
+drivers/clk/ts/clk_tx5110.c:515:12:clk_tx5110_is_frac_divider	8	static
+drivers/clk/ts/clk_tx5110.c:643:12:clk_tx5110_register_plls	48	static
+drivers/clk/ts/clk_tx5110.c:530:23:clk_tx5110_get_div_table	40	static
+drivers/clk/ts/clk_tx5110.c:545:13:clk_tx5110_register_comp	88	static
+drivers/clk/ts/clk_tx5110.c:791:12:clk_tx5110_register_gates	8	static
+drivers/clk/ts/clk_tx5110.c:775:12:clk_tx5110_register_dividers	8	static
+drivers/clk/ts/clk_tx5110.c:732:12:clk_tx5110_register_comps_without_mux	8	static
+drivers/clk/ts/clk_tx5110.c:695:12:clk_tx5110_register_comps	8	static
+drivers/clk/ts/clk_tx5110.c:865:5:ts_clk_init_funcs	0	static

@@ -1,0 +1,11 @@
+!<thin>
+//                                              70        `
+industrialio-core.o/
+industrialio-event.o/
+inkern.o/
+adc/ts-gpadc.o/
+
+/0              0           0     0     644     27040     `
+/21             0           0     0     644     7364      `
+/43             0           0     0     644     16428     `
+/53             0           0     0     644     10248     `

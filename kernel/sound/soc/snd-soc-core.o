@@ -1,0 +1,23 @@
+!<thin>
+//                                              138       `
+soc-core.o/
+soc-dapm.o/
+soc-jack.o/
+soc-cache.o/
+soc-utils.o/
+soc-pcm.o/
+soc-io.o/
+soc-devres.o/
+soc-ops.o/
+soc-generic-dmaengine-pcm.o/
+
+/0              0           0     0     644     54192     `
+/12             0           0     0     644     44832     `
+/24             0           0     0     644     9896      `
+/36             0           0     0     644     1444      `
+/49             0           0     0     644     11268     `
+/62             0           0     0     644     28932     `
+/73             0           0     0     644     6112      `
+/83             0           0     0     644     3944      `
+/97             0           0     0     644     12848     `
+/108            0           0     0     644     6428      `

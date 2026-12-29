@@ -1,0 +1,64 @@
+!<thin>
+//                                              508       `
+sound_core.o/
+core/sound.o/
+core/init.o/
+core/memory.o/
+core/control.o/
+core/misc.o/
+core/device.o/
+core/info.o/
+core/ctljack.o/
+core/jack.o/
+core/timer.o/
+core/pcm.o/
+core/pcm_native.o/
+core/pcm_lib.o/
+core/pcm_misc.o/
+core/pcm_memory.o/
+core/memalloc.o/
+core/pcm_timer.o/
+core/pcm_dmaengine.o/
+soc/soc-core.o/
+soc/soc-dapm.o/
+soc/soc-jack.o/
+soc/soc-cache.o/
+soc/soc-utils.o/
+soc/soc-pcm.o/
+soc/soc-io.o/
+soc/soc-devres.o/
+soc/soc-ops.o/
+soc/soc-generic-dmaengine-pcm.o/
+soc/tsingmicro/ts-pdmic.o/
+last.o/
+/0              0           0     0     644     3076      `
+/14             0           0     0     644     9128      `
+/28             0           0     0     644     16912     `
+/41             0           0     0     644     2256      `
+/56             0           0     0     644     24008     `
+/72             0           0     0     644     1584      `
+/85             0           0     0     644     3896      `
+/100            0           0     0     644     12672     `
+/113            0           0     0     644     2204      `
+/129            0           0     0     644     5704      `
+/142            0           0     0     644     29316     `
+/156            0           0     0     644     17556     `
+/168            0           0     0     644     38948     `
+/187            0           0     0     644     29016     `
+/203            0           0     0     644     8600      `
+/220            0           0     0     644     7728      `
+/239            0           0     0     644     4668      `
+/256            0           0     0     644     2952      `
+/274            0           0     0     644     9392      `
+/296            0           0     0     644     54192     `
+/312            0           0     0     644     44832     `
+/328            0           0     0     644     9896      `
+/344            0           0     0     644     1444      `
+/361            0           0     0     644     11268     `
+/378            0           0     0     644     28932     `
+/393            0           0     0     644     6112      `
+/407            0           0     0     644     3944      `
+/425            0           0     0     644     12848     `
+/440            0           0     0     644     6428      `
+/473            0           0     0     644     10992     `
+/500            0           0     0     644     1768      `

@@ -1,0 +1,1 @@
+cmd_drivers/nvmem/built-in.o :=  rm -f drivers/nvmem/built-in.o; /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-ar rcSTPD drivers/nvmem/built-in.o drivers/nvmem/nvmem_core.o drivers/nvmem/nvmem-ts-ocotp.o 

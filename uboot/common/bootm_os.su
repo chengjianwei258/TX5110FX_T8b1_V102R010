@@ -1,0 +1,5 @@
+common/bootm_os.c:25:12:do_bootm_standalone	16	static
+common/bootm_os.c:599:13:arch_preboot_os	0	static
+common/bootm_os.c:605:13:board_preboot_os	0	static
+common/bootm_os.c:610:5:boot_selected_os	24	static
+common/bootm_os.c:628:13:bootm_os_get_boot_func	0	static

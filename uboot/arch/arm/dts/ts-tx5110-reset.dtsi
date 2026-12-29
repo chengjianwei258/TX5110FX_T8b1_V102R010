@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Reset specification for Tsingmicor Soc
+ *
+ * (C) Copyright 2022 - 2022, Tsingmicro, Inc.
+ *
+ */
+
+#include <dt-bindings/reset/ts-tx5110-resets.h>
+/ {
+	ts_reset: reset-controller {
+		compatible = "ts,tx5110-reset";
+		reg = <0xF1004000 0x1000>;
+		#reset-cells = <1>;
+	};
+};
+
+&uart0 {
+	resets = <&ts_reset TS_UART0_APB_RST>, <&ts_reset TS_UART0_CORE_RST>;
+};
+
+&gmac0 {
+	resets = <&ts_reset TS_GMAC_AHB_RST>, <&ts_reset TS_GMAC_AXI_RST>;
+};
+
+&ssi0 {
+	resets = <&ts_reset TS_SPI_APB_RST>, <&ts_reset TS_SPI_CORE_RST>;
+	reset-names = "spi_apb", "spi_core";
+};
+
+&qspi {
+	resets = <&ts_reset TS_OSPI_REF_RST>,
+			 <&ts_reset TS_OSPI_AHB_RST>,
+			 <&ts_reset TS_OSPI_APB_RST>;
+	reset-name = "qspi_ref", "ospi_ahb", "spi_apb";
+};
+
+&otpc {
+	resets = <&ts_reset TS_OTPC_APB_RST>;
+	reset-names = "ts_otpc";
+};

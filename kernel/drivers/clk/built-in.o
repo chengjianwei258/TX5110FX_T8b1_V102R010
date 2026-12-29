@@ -1,0 +1,36 @@
+!<thin>
+//                                              250       `
+clk-devres.o/
+clk-bulk.o/
+clkdev.o/
+clk.o/
+clk-divider.o/
+clk-fixed-factor.o/
+clk-fixed-rate.o/
+clk-gate.o/
+clk-multiplier.o/
+clk-mux.o/
+clk-composite.o/
+clk-fractional-divider.o/
+clk-gpio.o/
+clk-conf.o/
+ts/ts_clk.o/
+ts/clk_tx5110.o/
+ts/ts_pll_v2.o/
+/0              0           0     0     644     3712      `
+/14             0           0     0     644     4020      `
+/26             0           0     0     644     9196      `
+/36             0           0     0     644     41028     `
+/43             0           0     0     644     10412     `
+/58             0           0     0     644     7820      `
+/78             0           0     0     644     7344      `
+/96             0           0     0     644     4456      `
+/108            0           0     0     644     2768      `
+/126            0           0     0     644     6036      `
+/137            0           0     0     644     4588      `
+/154            0           0     0     644     5748      `
+/180            0           0     0     644     7796      `
+/192            0           0     0     644     3356      `
+/204            0           0     0     644     5508      `
+/217            0           0     0     644     26964     `
+/234            0           0     0     644     3968      `

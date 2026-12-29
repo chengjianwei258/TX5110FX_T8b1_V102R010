@@ -1,0 +1,17 @@
+!<thin>
+//                                              104       `
+core.o/
+pinctrl-utils.o/
+pinmux.o/
+pinconf.o/
+devicetree.o/
+pinconf-generic.o/
+ts/pinctrl-ts-tx5110.o/
+
+/0              0           0     0     644     25912     `
+/8              0           0     0     644     4096      `
+/25             0           0     0     644     6032      `
+/35             0           0     0     644     3364      `
+/46             0           0     0     644     5024      `
+/60             0           0     0     644     5644      `
+/79             0           0     0     644     10108     `

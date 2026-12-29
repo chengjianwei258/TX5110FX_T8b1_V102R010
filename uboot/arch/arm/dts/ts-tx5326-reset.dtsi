@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * dts file for tsingmicro dt58
+ *
+ * Copyright 2022 Beijing Tsingmicro Intelligent Technology Co.,Ltd.
+ *
+ */
+
+#include <dt-bindings/reset/ts-tx5326-resets.h>
+/ {
+	ts_reset: reset-controller {
+		compatible = "ts,tx5326-reset";
+		reg = <0x0 0xF038A000 0x0 0x1000>;
+		#reset-cells = <1>;
+	};
+};
+
+&gmac0 {
+	resets = <&ts_reset TS_GMAC_AXI_RST>, <&ts_reset TS_GMAC_AHB_RST>;
+};
+#if 0
+&qspi {
+	resets = <&ts_reset TS_QSPI_APB_RST>, <&ts_reset TS_QSPI_AHB_RST>,
+			 <&ts_reset TS_QSPI_REF_RST>;
+	reset-name = "ospi_apb", "ospi_ahb", "ospi_intf";
+};
+#endif
+
+
+
+

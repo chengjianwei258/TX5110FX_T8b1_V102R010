@@ -1,0 +1,5 @@
+drivers/mmc/snps_sdhci.c:562:12:snps_sdhci_bind	8	static
+drivers/mmc/snps_sdhci.c:136:6:sdhci_phy_init	16	static
+drivers/mmc/snps_sdhci.c:425:5:snps_sdhci_clk_cfg	80	static
+drivers/mmc/snps_sdhci.c:484:6:snps_sdhci_reset_cfg	16	static
+drivers/mmc/snps_sdhci.c:499:12:snps_sdhci_probe	48	static

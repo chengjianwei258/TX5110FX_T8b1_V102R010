@@ -1,0 +1,1 @@
+cmd_arch/arm/boot/Image := /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-objcopy -O binary -R .comment -S  vmlinux arch/arm/boot/Image

@@ -1,0 +1,8 @@
+drivers/clk/ts/ts_pll_v2.c:223:12:ts_pll_disable	8	static
+drivers/clk/ts/ts_pll_v2.c:144:14:ts_pll_get_rate	8	static
+drivers/clk/ts/ts_pll_v2.c:267:20:ts_register_pll_struct	8	static
+drivers/clk/ts/ts_pll_v2.c:73:5:ts_pll_calc_config	24	static
+drivers/clk/ts/ts_pll_v2.c:184:6:ts_pll_waitfor_lock	0	static
+drivers/clk/ts/ts_pll_v2.c:197:12:ts_pll_enable	8	static
+drivers/clk/ts/ts_pll_v2.c:112:14:ts_pll_set_rate	24	static
+drivers/clk/ts/ts_pll_v2.c:281:13:ts_register_pll	24	static

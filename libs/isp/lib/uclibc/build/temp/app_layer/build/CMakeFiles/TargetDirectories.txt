@@ -1,0 +1,10 @@
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/app_layer/build/CMakeFiles/clean-all.dir
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/app_layer/build/CMakeFiles/app_device.dir
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/app_layer/build/CMakeFiles/app_isp.dir
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/app_layer/build/CMakeFiles/isp_app.dir
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/app_layer/build/CMakeFiles/edit_cache.dir
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/app_layer/build/CMakeFiles/rebuild_cache.dir
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/app_layer/build/CMakeFiles/list_install_components.dir
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/app_layer/build/CMakeFiles/install.dir
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/app_layer/build/CMakeFiles/install/local.dir
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/app_layer/build/CMakeFiles/install/strip.dir

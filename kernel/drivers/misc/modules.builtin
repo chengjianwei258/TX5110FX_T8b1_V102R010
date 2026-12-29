@@ -1,0 +1,2 @@
+kernel/drivers/misc/marker.ko
+kernel/drivers/misc/ts_sram.ko

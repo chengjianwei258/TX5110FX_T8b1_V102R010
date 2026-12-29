@@ -1,0 +1,234 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * dts file for tsingmicro tx51xx
+ *
+ * Copyright 2022 Beijing Tsingmicro Intelligent Technology Co.,Ltd.
+ *
+ */
+
+/dts-v1/;
+
+#include "ts_tx5110-4gptzliguan.dtsi"
+#include "ts-tx5110-clk.dtsi"
+#include "ts-tx5110-reset.dtsi"
+#include "ts-tx5110-4gptzliguan-pinctrl.dtsi"
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/phy/phy.h>
+
+/ {
+	model = "Tsingmicro TX5110EVB";
+	compatible = "ts,tx5110cv206-evb";
+
+	aliases {
+		gpio0 = &gpio0;
+		mmc0 = &sdhci0;
+		sd0 = &sdhci1;
+		serial0 = &uart0;
+		spi0 = &qspi;
+		spi1 = &ssi0;
+	};
+
+	chosen {
+		bootargs = "earlycon";
+		stdout-path = "serial0:115200n8";
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x04000000>;
+	};
+};
+
+
+&gmac0 {
+	status = "disabled";
+	phy-handle = <&phy0>;
+	phy-mode = "rmii";
+	pinctrl-names = "default";
+	pinctrl-0 = <&mac0_pinctrl0>, <&mac0_pinctrl1>, <&mac0_rst_pinctrl>;
+	mdio {
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+		phy0: phy@0 {
+			compatible = "ethernet-phy-ieee802.3-c22";
+			device_type = "ethernet-phy";
+			reg = <0x3>;
+			phy-reset-gpios = <&porta 22 GPIO_ACTIVE_LOW>;
+		};
+	};
+};
+
+&qspi {
+	status = "okay";
+	page-size = <256>;
+	block-size = <16>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&qspi_pinctrl>;
+#if 0
+	nand1:spi-nand@0 {
+		status = "okay";
+		compatible = "spi-nand";
+		reg = <0>; /* CS0 */
+		//spi-max-frequency = <40000000>;
+		spi-max-frequency = <20000000>;
+		page-size = <2048>;
+		block-size = <131072>;
+		spi-rx-bus-width = <4>;
+		spi-tx-bus-width = <4>;
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			/* reserved for future boot direct from NAND flash
+			 * (this would use the same layout as the 8MiB NOR flash)
+			 */
+			partition@0 {
+				label = "nand-boot-reserved";
+				reg = <0 0x800000>;
+			};
+
+			/* recovery / install environment */
+			partition@800000 {
+				label = "recovery";
+				reg = <0x800000 0x2000000>;
+			};
+
+			/* ubia (first OpenWrt) - a/b names to prevent confusion with ubi0/1/etc. */
+			partition@2800000 {
+				label = "ubia";
+				reg = <0x2800000 0x6C00000>;
+			};
+
+			/* ubib (second OpenWrt) */
+			partition@9400000 {
+				label = "ubib";
+				reg = <0x9400000 0x6C00000>;
+			};
+		};
+	};
+#else
+	spi-flash@0 {
+		status = "okay";
+		compatible = "jedec,spi-nor";
+		spi-max-frequency = <83300000>; /* Based on DC1 spec */
+		//spi-max-frequency = <50000000>; /* Based on DC1 spec */
+		reg = <0>; /* CS0 */
+		spi-rx-bus-width = <1>;
+		spi-tx-bus-width = <1>;
+	};
+#endif
+};
+
+&ssi0 {
+	status = "disabled";
+	flash@0 {
+		compatible = "jedec,spi-nor";
+	};
+};
+
+&pinctrl {
+	status = "okay";
+#if 0
+	pinctrl-names = "default";
+	pinctrl-0 = <&qfn88_not_use_pin_as_gpio>;
+#endif
+};
+
+
+&sdhci0 {
+	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&emmc0_pinctrl>;
+};
+
+&sdhci1 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&emmc1_pinctrl>;
+	max-frequency = <25000000>;
+};
+
+&uart0 {
+	status = "okay";
+};
+&gpio0 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&gpioa18_pinctrl>, <&gpioa6_pinctrl>;
+};
+&gpio1 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdio1_gpio_pinctrl>;
+};
+
+/*
+ * TF_PWR_EN (GPIOA6) drives the gate of the SD card 3V3 PMOS switch Q3.
+ * The line is active low: output-low together with GPIO_ACTIVE_LOW drives
+ * the gate high and keeps VDD_3V3_SD off by default, so power_init_board()
+ * can do a clean off-wait-on cycle before MMC init and leave the rail
+ * powered (logical high) for the kernel, which no longer models it as a
+ * vmmc regulator.
+ */
+&porta {
+	tf-pwr-en-hog {
+		gpio-hog;
+		gpios = <6 GPIO_ACTIVE_LOW>;
+		output-low;
+		line-name = "tf-pwr-en";
+	};
+};
+
+/*
+ * SDIO1 signals (PE0..PE5: CLK, CMD, DAT0..3) can back-feed VDD_3V3_SD
+ * through the card's ESD diodes while the rail is off.  Park them as GPIO
+ * outputs driven low by default; sdhci1's default pinctrl state restores
+ * the SDIO1 function (mux 0) when the controller is probed.
+ */
+&portb {
+	sdio1-park0-hog {
+		gpio-hog;
+		gpios = <0 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "sdio1-park0";
+	};
+	sdio1-park1-hog {
+		gpio-hog;
+		gpios = <1 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "sdio1-park1";
+	};
+	sdio1-park2-hog {
+		gpio-hog;
+		gpios = <2 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "sdio1-park2";
+	};
+	sdio1-park3-hog {
+		gpio-hog;
+		gpios = <3 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "sdio1-park3";
+	};
+	sdio1-park4-hog {
+		gpio-hog;
+		gpios = <4 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "sdio1-park4";
+	};
+	sdio1-park5-hog {
+		gpio-hog;
+		gpios = <5 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "sdio1-park5";
+	};
+};
+
+&otpc {
+	status = "okay";
+};

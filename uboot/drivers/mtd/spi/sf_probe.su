@@ -1,0 +1,8 @@
+drivers/mtd/spi/sf_probe.c:145:12:spi_flash_std_remove	0	static
+drivers/mtd/spi/sf_probe.c:106:12:spi_flash_std_write	40	static
+drivers/mtd/spi/sf_probe.c:96:12:spi_flash_std_read	40	static
+drivers/mtd/spi/sf_probe.c:27:12:spi_flash_probe_slave	16	static
+drivers/mtd/spi/sf_probe.c:134:5:spi_flash_std_probe	16	static
+drivers/mtd/spi/sf_probe.c:116:12:spi_flash_std_erase	96	static
+drivers/mtd/spi/sf_probe.c:177:5:spi_flash_read_reg	0	static
+drivers/mtd/spi/sf_probe.c:200:5:spi_flash_write_reg	0	static

@@ -1,0 +1,52 @@
+--- drivers/soc/ts/smu-tx5110.c
++++ drivers/soc/ts/smu-tx5110.c
+@@ -30,38 +29,6 @@ struct tsm_smu_info {
+ #define TX5112_SMU_RTC_CLK_CFG			0x80
+ 
+ struct regmap *g_smu;
+-#ifdef CONFIG_PM_SLEEP
+-static bool smu_wdt_reset_enabled;
+-
+-static int tsm_smu_suspend(void)
+-{
+-	unsigned int value;
+-	int ret;
+-
+-	ret = regmap_read(g_smu, TX5112_SMU_WDT_RESET_CTL, &value);
+-	if (ret)
+-		return ret;
+-
+-	smu_wdt_reset_enabled = value & BIT(4);
+-	return 0;
+-}
+-
+-static void tsm_smu_resume(void)
+-{
+-	int ret;
+-
+-	ret = regmap_update_bits(g_smu, TX5112_SMU_WDT_RESET_CTL,
+-				 BIT(4), smu_wdt_reset_enabled ? BIT(4) : 0);
+-	if (ret)
+-		pr_err("failed to restore top wdt reset route: %d\n", ret);
+-}
+-
+-static struct syscore_ops tsm_smu_syscore_ops = {
+-	.suspend = tsm_smu_suspend,
+-	.resume = tsm_smu_resume,
+-};
+-#endif
+-
+ static const struct tsm_smu_value tx5112_defaults[] __initconst = {
+ 	{"chip wake up", TX5112_SMU_CHIP_WAKE_UP_CFG, 0x1, 0x3, 0},
+ 	{"top wdt reset", TX5112_SMU_WDT_RESET_CTL, 0x1, 0x1, 4},
+@@ -139,10 +106,6 @@ static int __init tsm_smu_init(void)
+ 	if (ret)
+ 		pr_err("cannot register restart handler (err=%d)\n", ret);
+ 
+-#ifdef CONFIG_PM_SLEEP
+-	register_syscore_ops(&tsm_smu_syscore_ops);
+-#endif
+-
+ 	return 0;
+ }
+ postcore_initcall(tsm_smu_init);

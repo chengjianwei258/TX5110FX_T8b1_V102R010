@@ -1,0 +1,10 @@
+drivers/misc/ts_otpc.c:296:12:ts_otpc_valid	0	static
+drivers/misc/ts_otpc.c:226:16:ts_otpc_efuse_set_bit	16	static
+drivers/misc/ts_otpc.c:345:12:ts_otpc_bind	16	static
+drivers/misc/ts_otpc.c:143:16:ts_otpc_clk_enable.isra	48	static
+drivers/misc/ts_otpc.c:173:16:ts_otpc_read_fuse	16	static
+drivers/misc/ts_otpc.c:256:9:ts_otpc_write_fuse	16	static
+drivers/misc/ts_otpc.c:308:5:fuse_read	8	static
+drivers/misc/ts_otpc.c:319:5:fuse_prog	8	static
+drivers/misc/ts_otpc.c:330:5:fuse_sense	8	static
+drivers/misc/ts_otpc.c:337:5:fuse_override	8	static

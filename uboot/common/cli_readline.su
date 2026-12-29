@@ -1,0 +1,10 @@
+common/cli_readline.c:87:13:hist_init	0	static
+common/cli_readline.c:115:14:hist_prev	0	static
+common/cli_readline.c:137:14:hist_next	0	static
+common/cli_readline.c:25:14:delete_char	32	static
+common/cli_readline.c:203:13:cread_add_char	24	static
+common/cli_readline.c:236:13:cread_add_str	40	static
+common/cli_readline.c:102:13:cread_add_to_hist	8	static
+common/cli_readline.c:246:12:cread_line	80	static
+common/cli_readline.c:527:5:cli_readline_into_buffer	56	static
+common/cli_readline.c:515:5:cli_readline	0	static

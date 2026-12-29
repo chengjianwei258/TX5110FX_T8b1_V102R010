@@ -1,0 +1,420 @@
+/*
+ * dts file for tsingmicro TX5110
+ *
+ * Copyright 2022 Tsingmicro, Inc.
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation; either version 2 of
+ * the License, or (at your option) any later version.
+ */
+
+
+#include <dt-bindings/clock/ts-tx5110-clk.h>
+/ {
+	misc_clk: misc_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <20000000>;
+	};
+
+	i2c_clk: i2c_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <20000000>;
+	};
+
+	sata_clk: sata_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <75000000>;
+	};
+
+	clk100: clk100 {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <100000000>;
+	};
+
+	clk600: clk600 {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <600000000>;
+	};
+
+	timer_low_clk: timer_low_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <1000000>;
+	};
+
+	timer_clk: timer_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <20000000>;
+	};
+
+	timer_pclk: timer_pclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <20000000>;
+	};
+
+	wdt_clk: wdt_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <1000000>;
+	};
+
+	usi_clk: usi_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <20000000>;
+	};
+	pxlclk: pxlclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <74250000>;
+	};
+
+	mclk: mclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <24000000>;
+	};
+
+	aclk: aclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <74250000>;
+	};
+
+	pclk: pclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <20000000>;
+	};
+
+	ai_ahb_clk: ai_ahb_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <20000000>;
+		clock-accuracy = <100>;
+	};
+
+	ai_ddr_aclk: ai_ddr_aclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <40000000>;
+		clock-accuracy = <100>;
+	};
+	vi_apb_clk: vi_apb_clk{
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <10000000>;
+		clock-accuracy = <100>;
+	};
+
+	osc24m: osc24m_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <24000000>;
+		clock-accuracy = <100>;
+	};
+
+	osc32k: osc32k_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <32768>;
+		clock-accuracy = <100>;
+	};
+
+	ts_clk: TX5110-clock-controller {
+		compatible = "ts,ts-common-clk";
+		reg = <0xF1004000 0x1000>;
+		reg-io-width = <4>;
+		#clock-cells = <1>;
+		clocks = <&osc24m>;
+	};
+};
+
+&uart0 {
+	clock-names = "baudclk", "apb_pclk";
+	clocks = <&misc_clk &misc_clk>;
+};
+
+&uart1 {
+	clock-names = "baudclk", "apb_pclk";
+	clocks = <&ts_clk TS_CLK_TX5110_UART1_CORE_CLK>,
+			 <&ts_clk TS_CLK_TX5110_UART1_PCLK>;
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_UART1_CORE_CLK>;
+	assigned-clock-rates = <48000000>;
+	assigned-clock-parents = <&ts_clk TS_CLK_TX5110_PLL0_D8>;
+};
+
+&usart0 {
+	//clocks = <&usi_clk>;
+	clocks = <&ts_clk TS_CLK_TX5110_USI0_PCLK>;
+	clock-names = "usi_clk";
+};
+
+&ui2c0 {
+	clocks = <&ts_clk TS_CLK_TX5110_USI0_PCLK>;
+	clock-names = "usi_clk";
+};
+
+&usart1 {
+	clocks = <&ts_clk TS_CLK_TX5110_USI1_PCLK>;
+	clock-names = "usi_clk";
+};
+
+&ui2c1 {
+	clocks = <&ts_clk TS_CLK_TX5110_USI1_PCLK>;
+	clock-names = "usi_clk";
+};
+
+&uspi0 {
+	clocks = <&ts_clk TS_CLK_TX5110_USI0_PCLK>;
+	clock-names = "usi_clk";
+};
+
+&gpio0 {
+	clocks = <&ts_clk TS_CLK_TX5110_GPIO_PCLK>;
+	clock-names = "pclk";
+};
+/*
+&gpio1 {
+	clocks = <&ts_clk TS_CLK_TX5112_GPIO_B_PCLK>;
+	clock-names = "pclk";
+};
+*/
+&i2c0 {
+	clocks = <&ts_clk TS_CLK_TX5110_I2C0_CORE_CLK>, <&ts_clk TS_CLK_TX5110_I2C0_PCLK>;
+	clock-names = "icclk", "pclk";
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_I2C0_CORE_CLK>;
+	assigned-clock-rates = <50000000>;
+};
+
+&i2c1 {
+	clocks = <&ts_clk TS_CLK_TX5110_I2C1_CORE_CLK>, <&ts_clk TS_CLK_TX5110_I2C1_PCLK>;
+	clock-names = "icclk", "pclk";
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_I2C1_CORE_CLK>;
+	assigned-clock-rates = <50000000>;
+};
+
+&i2c2 {
+	clocks = <&ts_clk TS_CLK_TX5110_I2C2_CORE_CLK>, <&ts_clk TS_CLK_TX5110_I2C2_PCLK>;
+	clock-names = "icclk", "pclk";
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_I2C2_CORE_CLK>;
+	assigned-clock-rates = <50000000>;
+};
+/*
+&motor_hor {
+	clocks = <&ts_clk TS_CLK_TX5112_TMR_PCLK>, <&ts_clk TS_CLK_TX5112_TMR_T3CLK>;
+	clock-names = "pclk", "timer";
+	assigned-clocks = <&ts_clk TS_CLK_TX5112_TMR_T3CLK>;
+	assigned-clock-rates = <12000000>;
+};
+
+&motor_ver {
+	clocks = <&ts_clk TS_CLK_TX5112_TMR_PCLK>, <&ts_clk TS_CLK_TX5112_TMR_T4CLK>;
+	clock-names = "pclk", "timer";
+	assigned-clocks = <&ts_clk TS_CLK_TX5112_TMR_T4CLK>;
+	assigned-clock-rates = <12000000>;
+};
+*/
+&sdhci0 {
+	clocks = <&ts_clk TS_CLK_TX5110_SDIO0_CARD_CLK>, <&ts_clk TS_CLK_TX5110_SDIO0_HCLK>, <&ts_clk TS_CLK_TX5110_SDIO0_SMPL_CLK>;
+	clock-names = "ciu","hiu", "smpl_clk";
+
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_SDIO0_CARD_CLK>;
+	assigned-clock-rates = <200000000>;
+};
+
+&sdhci1 {
+	clocks = <&ts_clk TS_CLK_TX5110_SDIO1_CARD_CLK>, <&ts_clk TS_CLK_TX5110_SDIO1_HCLK>;
+	clock-names = "ciu","hiu";
+
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_SDIO1_CARD_CLK>;
+	assigned-clock-rates = <200000000>; /* max */
+	// assigned-clock-rates = <31250000>; /* min */
+};
+
+&pwm {
+	clocks = <&ts_clk TS_CLK_TX5110_PWM_PCLK>;
+	clock-names = "pwm_pclk";
+};
+
+&spi0 {
+	clocks = <&ts_clk TS_CLK_TX5110_SPI_CORE_CLK>, <&ts_clk TS_CLK_TX5110_SPI_PCLK>;
+	clock-names = "ref_clk", "pclk";
+
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_SPI_CORE_CLK>;
+	assigned-clock-parents = <&ts_clk TS_CLK_TX5110_PLL0_D2>;
+	assigned-clock-rates = <62000000>;
+};
+
+&watchdog0 {
+	clocks = <&ts_clk TS_CLK_TX5110_WDT_PCLK>, <&osc32k>;
+	clock-names = "pclk", "work_clk";
+};
+
+&pdmic {
+	clocks = <&ts_clk TS_CLK_TX5110_PDM_PCLK>, <&ts_clk TS_CLK_TX5110_PDM_CORE_CLK>;
+	clock-names = "pdm_pclk", "pdm_cclk";
+};
+
+&qspi {
+	clocks = <&ts_clk TS_CLK_TX5110_OSPI_REF_CLK>, <&ts_clk TS_CLK_TX5110_OSPI_HCLK>,
+		   <&ts_clk TS_CLK_TX5110_OSPI_PCLK>;
+	clock-names = "ospi_refclk", "ospi_hclk", "ospi_pclk";
+};
+
+&isp {
+	clocks = <&ts_clk TS_CLK_TX5110_ISP_CORE_CLK>,
+		   <&ts_clk TS_CLK_TX5110_VI_ACLK>,
+		   <&ts_clk TS_CLK_TX5110_ISP_ACLK>,
+		   <&ts_clk TS_CLK_TX5110_VI_HCLK>,
+		   <&ts_clk TS_CLK_TX5110_VI_PCLK>,
+		   <&ts_clk TS_CLK_TX5110_VPE_ISP_CLK>;
+	clock-names = "cclk", "vi_aclk", "aclk", "vi_hclk", "vi_pclk", "isp_vpe";
+
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_ISP_CORE_CLK>,
+		<&ts_clk TS_CLK_TX5110_VI_ACLK>;
+	assigned-clock-rates = <200000000>, <500000000>;
+};
+
+&ts_timer{
+	clocks = <&ts_clk TS_CLK_TX5110_TIMER0_PCLK>, <&ts_clk TS_CLK_TX5110_TIMER0_5_CLK>, <&ts_clk TS_CLK_TX5110_TIMER0_6_CLK>;
+	clock-names = "tm_pclk", "tm5_mclk","tm5_mclk";
+	
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_TIMER0_5_CLK>,<&ts_clk TS_CLK_TX5110_TIMER0_6_CLK>;
+	assigned-clock-rates = <50000000>,<50000000>;
+};
+&mipi_rx0 {
+	//clocks = <&ts_clk TS_CLK_TX5112_MIPI_RX0_PCLK>,
+	//	   <&ts_clk TS_CLK_TX5112_MIPI_RX0_PIXCLK0>,
+	//	   <&ts_clk TS_CLK_TX5112_MIPI_RX0_PIXCLK1>;
+
+	//clock-names = "rx0_pclk", "rx0_pixclk0", "rx0_pixclk1";
+};
+
+&mipi_rx1 {
+	//clocks = <&ts_clk TS_CLK_TX5112_MIPI_RX1_PCLK>,
+	//	   <&ts_clk TS_CLK_TX5112_MIPI_RX1_PIXCLK>;
+
+	//clock-names = "rx1_pclk", "rx1_pixclk";
+};
+
+&mipi_rx_phy {
+	clocks = <&ts_clk TS_CLK_TX5110_MIPI_RXPHY_PCLK>;
+	clock-names = "phy_pclk";
+};
+
+&ts_codec {
+	clocks = <&ts_clk TS_CLK_TX5110_ACODEC_HCLK>,
+			<&ts_clk TS_CLK_TX5110_AUD_DAC_CCLK>,
+			<&ts_clk TS_CLK_TX5110_AUD_DAC_PBCLK>,
+			<&ts_clk TS_CLK_TX5110_AUD_ADC_CCLK>,
+			<&ts_clk TS_CLK_TX5110_AUD_ED_TMR_STRBCLK>;
+	clock-names = "acodec_ahb_clk","dac_cclk","dac_pbclk", "adc_cclk","ed_tmr_strb";
+};
+
+&vpe {
+	clocks = <&ts_clk TS_CLK_TX5110_VPE_HCLK>,
+		   <&ts_clk TS_CLK_TX5110_VPE_ACLK>,
+		   <&ts_clk TS_CLK_TX5110_VPE_CORE_CLK>;
+	clock-names = "vpe_hclk","vpe_aclk", "vpe_cclk";
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_VPE_CORE_CLK>;
+	assigned-clock-rates = <500000000>;
+};
+
+&osr_ske {
+	clocks = <&ts_clk TS_CLK_TX5110_SKE_CLK>;
+};
+
+&dwahbdma0 {
+	clocks = <&ts_clk TS_CLK_TX5110_HDMA0_HCLK>;
+};
+
+&dwahbdma1 {
+	clocks = <&ts_clk TS_CLK_TX5110_HDMA1_HCLK>;
+};
+
+&dw_axi_dmac {
+	clocks = <&ts_clk TS_CLK_TX5110_ADMA_ACLK>;
+};
+&usb0 {
+	clocks = <&ts_clk TS_CLK_TX5110_USB_HCLK>,<&ts_clk TS_CLK_TX5110_USB_REF_CLK>;
+	clock-names = "otg","phy_clk";
+	assigned-clocks  = <&ts_clk TS_CLK_TX5110_USB_REF_CLK>;
+	assigned-clock-parents = <&ts_clk TS_CLK_TX5110_OSC_24M>; //24M
+	//assigned-clock-parents = <&ts_clk TS_CLK_TX5110_OSC_24M>; //50M
+	phy_clk_sel = <24000000>;//osc24m_pll_50m
+};
+
+&i2s {
+	clocks = <&ts_clk TS_CLK_TX5110_I2S_PCLK>,
+			<&ts_clk TS_CLK_TX5110_I2S_SCLK>,
+			<&ts_clk TS_CLK_TX5110_I2S_OCLK>,
+			<&ts_clk TS_CLK_TX5110_I2S_OCLK_O>;
+	clock-names = "pclk","sclk","oclk","oclk_en";
+};
+
+#if 0
+
+&spi0 {
+	clocks = <&ts_clk TS_CLK_TX5110_SPI_CORE_CLK>, <&ts_clk TS_CLK_TX5110_SPI_PCLK>;
+	clock-names = "cclk", "pclk";
+};
+
+&nand0 {
+	clocks = <&ts_clk TS_CLK_NFC_CLKB>, <&ts_clk TS_CLK_NFC_HCLK>;
+	clock-names = "nfc_clkb, nfc_hclk";
+};
+
+
+#endif
+
+&amr {
+		clocks = <&ts_clk TS_CLK_TX5110_AMR_HCLK>,
+				<&ts_clk TS_CLK_TX5110_AMR_ACLK>,
+				<&ts_clk TS_CLK_TX5110_AMR_CORE_CLK>,
+				<&ts_clk TS_CLK_TX5110_AI_ACLK>;
+				clock-names = "amr_hclk","amr_aclk","amr_cclk","disp_cfg_hclk";
+};
+
+&adc {
+	clocks = <&ts_clk TS_CLK_TX5110_GPADC_PCLK>;
+	clock-names = "adc_pclk";
+};
+
+&ocotp {
+	clocks = <&ts_clk TS_CLK_TX5110_OTPC_PCLK>;
+	clock-names = "otpc_pclk";
+};
+#if 0
+&vpu_h265 {
+	assigned-clocks =	<&ts_clk TS_CLK_TX5112_H265_CCLK>, <&ts_clk TS_CLK_TX5112_VPU_ACLK>;
+	assigned-clock-parents = <&ts_clk TS_CLK_TX5112_PLL1>;
+	assigned-clock-rates = <614400000>, <500000000>;
+};
+#endif
+&hx280enc {
+	//clocks = <&ts_clk TS_CLK_TX5110_H264_PCLK>, <&ts_clk TS_CLK_TX5110_H264_ACLK>;
+	//clock-names = "h264_pclk","h264_aclk";
+	clocks = <&ts_clk TS_CLK_TX5110_H264_ACLK>;
+	clock-names = "h264_aclk";
+};
+
+&rne_dma {
+	clocks = <&ts_clk TS_CLK_TX5110_RNE_ACLK>,
+			 <&ts_clk TS_CLK_TX5110_RNE_CORE_CLK>,
+			 <&ts_clk TS_CLK_TX5110_AI_ACLK>,
+			 <&ts_clk TS_CLK_TX5110_RNE_HCLK>;
+	clock-names = "rne_aclk", "rne_cclk", "rne_ai_aclk", "rne_hclk";
+	assigned-clocks = <&ts_clk TS_CLK_TX5110_RNE_CORE_CLK>,
+					<&ts_clk TS_CLK_TX5110_RNE_ACLK>;
+	assigned-clock-rates = <614400000>, <400000000>;
+	assigned-clock-parents = <&ts_clk TS_CLK_TX5110_PLL1>;
+};

@@ -1,0 +1,2 @@
+lib/crc8.c:15:22:_crc8	0	static
+lib/crc8.c:28:14:crc8	8	static

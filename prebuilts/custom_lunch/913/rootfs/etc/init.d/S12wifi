@@ -1,0 +1,62 @@
+#!/bin/sh
+#
+# load atbm6062cu wifi driver and connect wlan0
+# wifi_bt_comb=1: use wifi + ble coexist firmware
+#
+
+LIBPATH="/usr/lib/modules"
+WIFI_KO="ATBM6x6x_wifi_usb"
+# cfg80211 comes from atbm6062cu package, kernel no longer provides 80211
+CFG80211_KO="cfg80211"
+# ble host stack (libnimble_linux.a) is linked into the application, which
+# opens /dev/atbm_ioctl created by the driver; no standalone ble host here
+
+start() {
+	echo "start wifi"
+
+	if [ -f $LIBPATH/$CFG80211_KO.ko ];then
+		insmod $LIBPATH/$CFG80211_KO.ko 2>/dev/null
+	fi
+
+	if [ -f $LIBPATH/$WIFI_KO.ko ];then
+		insmod $LIBPATH/$WIFI_KO.ko wifi_bt_comb=1
+	elif [ -f $LIBPATH/atbm603x_HT20.ko ];then
+		insmod $LIBPATH/atbm603x_HT20.ko
+	fi
+
+	if [ -f /usr/bin/wpa_supplicant -a -f /dev/shm/wpa_supplicant.conf ];then
+		wpa_supplicant -Dnl80211 -iwlan0 -c /dev/shm/wpa_supplicant.conf -B
+		udhcpc -i wlan0 -b
+	fi
+}
+
+stop() {
+	echo "stop wifi"
+
+	killall wpa_supplicant 2> /dev/null
+
+	if [ -f $LIBPATH/$WIFI_KO.ko ];then
+		rmmod $WIFI_KO
+	elif [ -f $LIBPATH/atbm603x_HT20.ko ];then
+		rmmod atbm603x_HT20
+	fi
+
+	rmmod $CFG80211_KO 2>/dev/null
+}
+
+restart() {
+	stop
+	start
+}
+
+case "$1" in
+  start|stop|restart)
+	"$1"
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+	;;
+esac
+
+exit $?

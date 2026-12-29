@@ -1,0 +1,9 @@
+cmd/mem.c:523:12:do_mem_loop	16	static
+cmd/mem.c:65:12:do_mem_md	40	static
+cmd/mem.c:240:12:do_mem_cmp	56	static
+cmd/mem.c:509:12:do_mem_base	8	static
+cmd/mem.c:128:12:do_mem_mw	24	static
+cmd/mem.c:309:12:do_mem_cp	32	static
+cmd/mem.c:1423:1:mod_mem.constprop	40	static
+cmd/mem.c:122:12:do_mem_nm	0	static
+cmd/mem.c:116:12:do_mem_mm	0	static

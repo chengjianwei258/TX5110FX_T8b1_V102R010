@@ -1,0 +1,41 @@
+!<thin>
+//                                              456       `
+media-device.o/
+media-devnode.o/
+media-entity.o/
+v4l2-core/v4l2-dev.o/
+v4l2-core/v4l2-ioctl.o/
+v4l2-core/v4l2-device.o/
+v4l2-core/v4l2-fh.o/
+v4l2-core/v4l2-event.o/
+v4l2-core/v4l2-ctrls.o/
+v4l2-core/v4l2-subdev.o/
+v4l2-core/v4l2-clk.o/
+v4l2-core/v4l2-async.o/
+v4l2-core/v4l2-mc.o/
+v4l2-core/v4l2-common.o/
+v4l2-core/v4l2-dv-timings.o/
+v4l2-core/videobuf2-core.o/
+v4l2-core/videobuf2-v4l2.o/
+v4l2-core/videobuf2-memops.o/
+v4l2-core/videobuf2-dma-contig.o/
+
+/0              0           0     0     644     11960     `
+/16             0           0     0     644     6156      `
+/33             0           0     0     644     17100     `
+/49             0           0     0     644     18560     `
+/71             0           0     0     644     53124     `
+/95             0           0     0     644     6792      `
+/120            0           0     0     644     4824      `
+/141            0           0     0     644     8432      `
+/165            0           0     0     644     66416     `
+/189            0           0     0     644     9220      `
+/214            0           0     0     644     7976      `
+/236            0           0     0     644     6108      `
+/260            0           0     0     644     5800      `
+/281            0           0     0     644     7532      `
+/306            0           0     0     644     25200     `
+/335            0           0     0     644     34076     `
+/363            0           0     0     644     20096     `
+/391            0           0     0     644     2776      `
+/421            0           0     0     644     11616     `

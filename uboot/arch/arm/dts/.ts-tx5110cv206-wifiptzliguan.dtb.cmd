@@ -1,0 +1,34 @@
+cmd_arch/arm/dts/ts-tx5110cv206-wifiptzliguan.dtb := mkdir -p arch/arm/dts/ ; (cat arch/arm/dts/ts-tx5110cv206-wifiptzliguan.dts; ) > arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.pre.tmp; /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-gcc -E -Wp,-MD,arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.d.pre.tmp -nostdinc -I./arch/arm/dts -I./arch/arm/dts/include -Iinclude -I./include -I./arch/arm/include -include ./include/linux/kconfig.h -D__ASSEMBLY__ -undef -D__DTS__ -x assembler-with-cpp -o arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.dts.tmp arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.pre.tmp ; ./scripts/dtc/dtc -O dtb -o arch/arm/dts/ts-tx5110cv206-wifiptzliguan.dtb -b 0 -i arch/arm/dts/ -Wno-unit_address_vs_reg -Wno-unit_address_format -Wno-avoid_unnecessary_addr_size -Wno-alias_paths -Wno-graph_child_address -Wno-graph_port -Wno-unique_unit_address -Wno-simple_bus_reg -Wno-pci_device_reg -Wno-pci_bridge -Wno-pci_device_bus_num  -Wno-unit_address_vs_reg -Wno-unit_address_format -Wno-avoid_unnecessary_addr_size -Wno-alias_paths -Wno-graph_child_address -Wno-graph_port -Wno-unique_unit_address -Wno-simple_bus_reg -Wno-pci_device_reg -Wno-pci_bridge -Wno-pci_device_bus_num  -d arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.d.dtc.tmp arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.dts.tmp || (echo "Check /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/uboot/arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.pre.tmp for errors" && false) ; cat arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.d.pre.tmp arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.d.dtc.tmp > arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.d ; sed -i "s:arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.pre.tmp:arch/arm/dts/ts-tx5110cv206-wifiptzliguan.dts:" arch/arm/dts/.ts-tx5110cv206-wifiptzliguan.dtb.d
+
+source_arch/arm/dts/ts-tx5110cv206-wifiptzliguan.dtb := arch/arm/dts/ts-tx5110cv206-wifiptzliguan.dts
+
+deps_arch/arm/dts/ts-tx5110cv206-wifiptzliguan.dtb := \
+  include/linux/kconfig.h \
+    $(wildcard include/config/booger.h) \
+    $(wildcard include/config/foo.h) \
+    $(wildcard include/config/spl/.h) \
+    $(wildcard include/config/tpl/build.h) \
+    $(wildcard include/config/spl/build.h) \
+    $(wildcard include/config/spl/foo.h) \
+    $(wildcard include/config/tpl/foo.h) \
+    $(wildcard include/config/option.h) \
+    $(wildcard include/config/acme.h) \
+    $(wildcard include/config/spl/acme.h) \
+    $(wildcard include/config/tpl/acme.h) \
+  arch/arm/dts/ts_tx5110-wifiptzliguan.dtsi \
+  arch/arm/dts/include/dt-bindings/interrupt-controller/arm-gic.h \
+  arch/arm/dts/include/dt-bindings/interrupt-controller/irq.h \
+  arch/arm/dts/ts-tx5110-clk.dtsi \
+  arch/arm/dts/include/dt-bindings/clock/ts-tx5110-clk.h \
+  arch/arm/dts/ts-tx5110-reset.dtsi \
+  arch/arm/dts/include/dt-bindings/reset/ts-tx5110-resets.h \
+  arch/arm/dts/ts-tx5110-wifiptzliguan-pinctrl.dtsi \
+  arch/arm/dts/include/dt-bindings/pinctrl/pinctrl-ts-tx5110.h \
+  arch/arm/dts/include/dt-bindings/input/input.h \
+  arch/arm/dts/include/dt-bindings/input/linux-event-codes.h \
+  arch/arm/dts/include/dt-bindings/gpio/gpio.h \
+  arch/arm/dts/include/dt-bindings/phy/phy.h \
+
+arch/arm/dts/ts-tx5110cv206-wifiptzliguan.dtb: $(deps_arch/arm/dts/ts-tx5110cv206-wifiptzliguan.dtb)
+
+$(deps_arch/arm/dts/ts-tx5110cv206-wifiptzliguan.dtb):

@@ -1,0 +1,10 @@
+!<thin>
+//                                              86        `
+i2c-designware-common.o/
+i2c-designware-master.o/
+i2c-designware-platdrv.o/
+i2c-ts.o/
+/0              0           0     0     644     5280      `
+/25             0           0     0     644     8308      `
+/50             0           0     0     644     7132      `
+/76             0           0     0     644     8236      `

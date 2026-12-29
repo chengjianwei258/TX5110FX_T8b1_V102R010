@@ -1,0 +1,29 @@
+!<thin>
+//                                              192       `
+mtdcore.o/
+mtdsuper.o/
+mtdconcat.o/
+mtdpart.o/
+mtdchar.o/
+ofpart.o/
+cmdlinepart.o/
+mtd_blkdevs.o/
+mtdblock.o/
+chips/chipreg.o/
+devices/m25p80.o/
+spi-nor/spi-nor.o/
+spi-nor/cadence-quadspi.o/
+
+/0              0           0     0     644     33776     `
+/11             0           0     0     644     3284      `
+/23             0           0     0     644     8812      `
+/36             0           0     0     644     14568     `
+/47             0           0     0     644     11548     `
+/58             0           0     0     644     5276      `
+/68             0           0     0     644     5776      `
+/83             0           0     0     644     11428     `
+/98             0           0     0     644     5252      `
+/110            0           0     0     644     3624      `
+/127            0           0     0     644     7952      `
+/145            0           0     0     644     25972     `
+/164            0           0     0     644     23236     `

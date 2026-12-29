@@ -1,0 +1,7 @@
+drivers/clk/clk-fractional-divider.c:70:13:rational_best_approximation	32	static
+drivers/clk/clk-fractional-divider.c:110:14:clk_fd_set_rate	32	static
+drivers/clk/clk-fractional-divider.c:32:14:clk_fd_recalc_rate	16	static
+drivers/clk/clk-fractional-divider.c:211:21:_register_fractional_divider_with_sync.constprop	40	static
+drivers/clk/clk-fractional-divider.c:160:21:_register_fractional_divider.constprop	40	static
+drivers/clk/clk-fractional-divider.c:196:13:clk_register_fractional_divider	16	static
+drivers/clk/clk-fractional-divider.c:249:13:clk_register_fractional_divider_with_sync	20	static

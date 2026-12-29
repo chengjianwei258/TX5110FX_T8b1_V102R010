@@ -1,0 +1,1 @@
+cmd_lib/lzo/lzo_decompress.o := rm -f lib/lzo/lzo_decompress.o; /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-ar rcSTPD lib/lzo/lzo_decompress.o lib/lzo/lzo1x_decompress_safe.o

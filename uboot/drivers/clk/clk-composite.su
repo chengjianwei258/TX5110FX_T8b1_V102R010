@@ -1,0 +1,7 @@
+drivers/clk/clk-composite.c:85:12:clk_composite_disable	8	static
+drivers/clk/clk-composite.c:72:12:clk_composite_enable	8	static
+drivers/clk/clk-composite.c:33:12:clk_composite_set_parent	16	static
+drivers/clk/clk-composite.c:21:11:clk_composite_get_parent	8	static
+drivers/clk/clk-composite.c:59:14:clk_composite_set_rate	16	static
+drivers/clk/clk-composite.c:46:22:clk_composite_recalc_rate	8	static
+drivers/clk/clk-composite.c:98:13:clk_register_composite	32	static

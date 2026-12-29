@@ -1,0 +1,12 @@
+!<thin>
+//                                              98        `
+dmaengine.o/
+virt-dma.o/
+of-dma.o/
+dw-axi-dmac/dw-axi-dmac-platform.o/
+dw-ahb-dmac/dw-ahb-dmac.o/
+/0              0           0     0     644     20900     `
+/13             0           0     0     644     4088      `
+/25             0           0     0     644     6060      `
+/35             0           0     0     644     26916     `
+/71             0           0     0     644     38388     `

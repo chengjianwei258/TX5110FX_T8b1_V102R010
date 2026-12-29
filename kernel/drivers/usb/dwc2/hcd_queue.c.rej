@@ -1,0 +1,29 @@
+--- drivers/usb/dwc2/hcd_queue.c
++++ drivers/usb/dwc2/hcd_queue.c
+@@ -1677,21 +1674,12 @@ int dwc2_hcd_qh_add(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
+ 	status = dwc2_schedule_periodic(hsotg, qh);
+ 	if (status)
+ 		return status;
+-
+-	//if (!hsotg->periodic_qh_count) {
+-	//	intr_mask = dwc2_readl(hsotg->regs + GINTMSK);
+-	//	intr_mask |= GINTSTS_SOF;
+-	//	dwc2_writel(intr_mask, hsotg->regs + GINTMSK);
+-	//}
+-
+-	/*
+-	 * Do not leave SOF unmasked for the life of the CDC status pipe.
+-	 * A 1 jiffy timer reopens one SOF to poll it. Bulk and control
+-	 * URBs open a short continuous-SOF window of their own.
+-	 */
++	if (!hsotg->periodic_qh_count) {
++		intr_mask = dwc2_readl(hsotg->regs + GINTMSK);
++		// intr_mask |= GINTSTS_SOF;
++		dwc2_writel(intr_mask, hsotg->regs + GINTMSK);
++	}
+ 	hsotg->periodic_qh_count++;
+-	if (!hsotg->params.dma_desc_enable)
+-		dwc2_sof_arm(hsotg);
+ 
+ 	return 0;
+ }

@@ -1,0 +1,9 @@
+cmd/fdt.c:890:12:is_printable_string	0	static
+cmd/fdt.c:52:12:fdt_value_env_set	80	static
+cmd/fdt.c:741:12:fdt_valid	16	static
+cmd/fdt.c:933:13:print_data	32	static
+cmd/fdt.c:996:12:fdt_print	40	static
+cmd/fdt.c:797:12:fdt_parse_prop.constprop	40	static
+cmd/fdt.c:90:12:fdt_get_header_value.constprop	24	static
+cmd/fdt.c:40:6:set_working_fdt_addr	0	static
+cmd/fdt.c:114:12:do_fdt	72	static

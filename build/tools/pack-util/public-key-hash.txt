@@ -1,0 +1,19 @@
+
+//7d3c3d2c881917745262a48e93d7571028570bb11d02381ee56372afcd52db72
+//00112233445566778899aabbccddeeff
+
+//public key hash otp image
+0xcd52db72,
+0xe56372af,
+0x1d02381e,
+0x28570bb1,
+0x93d75710,
+0x5262a48e,
+0x88191774,
+0x7d3c3d2c,
+
+//customer root key otp image
+0xccddeeff,
+0x8899aabb,
+0x44556677,
+0x00112233,

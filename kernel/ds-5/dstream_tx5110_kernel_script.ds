@@ -1,0 +1,17 @@
+# atf and uboot run from storage media, program stop at uboot cmd
+# try to attach CPU, and download FIT(kernel,dtb,rootfs), then bootm
+
+# stop A7 core
+stop
+#set arch timer
+
+#download linux kernel image
+#restore ts-tx5110fp100-fpga-ramdisk.itb binary 0x10000000  
+
+#To Boot kernel you need to run following command
+#1. run ramdisk_bootargs
+#2. bootm 0x10000000
+
+#add-symbol-file  vmlinux  S:0
+
+continue

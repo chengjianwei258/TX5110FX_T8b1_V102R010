@@ -1,0 +1,15 @@
+kernel/fs/nfs_common/grace.ko:
+kernel/fs/nls/nls_cp936.ko:
+kernel/fs/nfs/nfs.ko: kernel/fs/lockd/lockd.ko kernel/fs/nfs_common/grace.ko kernel/net/sunrpc/sunrpc.ko
+kernel/fs/nfs/nfsv2.ko: kernel/fs/nfs/nfs.ko kernel/fs/lockd/lockd.ko kernel/fs/nfs_common/grace.ko kernel/net/sunrpc/sunrpc.ko
+kernel/fs/nfs/nfsv3.ko: kernel/fs/nfs/nfs.ko kernel/fs/lockd/lockd.ko kernel/fs/nfs_common/grace.ko kernel/net/sunrpc/sunrpc.ko
+kernel/fs/lockd/lockd.ko: kernel/fs/nfs_common/grace.ko kernel/net/sunrpc/sunrpc.ko
+kernel/crypto/echainiv.ko:
+kernel/crypto/ecb.ko:
+kernel/crypto/michael_mic.ko:
+kernel/drivers/spi/spi-cadence-quadspi.ko:
+kernel/drivers/spi/spi-ts.ko:
+kernel/drivers/spi/spi-dw.ko:
+kernel/drivers/spi/spi-dw-mmio.ko: kernel/drivers/spi/spi-dw.ko
+kernel/net/sunrpc/sunrpc.ko:
+kernel/lib/crc-itu-t.ko:

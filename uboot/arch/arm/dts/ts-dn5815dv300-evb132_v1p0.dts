@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * dts file for tsingmicro dn5815
+ *
+ * Copyright 2025 Beijing Tsingmicro Intelligent Technology Co.,Ltd.
+ *
+ */
+
+/dts-v1/;
+
+#include "ts_dn5815.dtsi"
+#include "ts_dn5815_evb132.dtsi"
+
+/ {
+	model = "Tsingmicro TX5215DV300";
+	compatible = "ts,tx5215dv300-evb132";
+
+	aliases {
+		gpio0 = &gpio0;
+		mmc0 = &sdhci0;
+		sd0 = &sdhci1;
+		serial0 = &uart0;
+		spi0 = &qspi;
+		spi1 = &ssi0;
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x08000000>;
+	};
+};

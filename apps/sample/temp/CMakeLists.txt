@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 2.8.5)
+
+project(apps)
+
+cmake_policy(SET CMP0054 NEW)
+
+message(STATUS "ENABLE_MPP_TRACE:$ENV{ENABLE_MPP_TRACE}")
+
+if($ENV{ENABLE_MPP_TRACE} EQUAL 1)
+	add_definitions(-DENABLE_MPP_TRACE)
+endif()
+
+include (${CMAKE_CURRENT_SOURCE_DIR}/env.cmake)
+include (${CMAKE_CURRENT_SOURCE_DIR}/common.cmake)
+
+add_subdirectory (${APP_SRC_DIR}/build/loop              ${APP_SRC_DIR}/temp/loop)
+add_subdirectory (${APP_SRC_DIR}/build/vpss_stitch        ${APP_SRC_DIR}/temp/vpss_stitch)
+add_subdirectory (${APP_SRC_DIR}/build/region              ${APP_SRC_DIR}/temp/region)
+add_subdirectory (${APP_SRC_DIR}/build/venc              ${APP_SRC_DIR}/temp/venc)
+add_subdirectory (${APP_SRC_DIR}/build/aov              ${APP_SRC_DIR}/temp/aov)
+add_subdirectory (${APP_SRC_DIR}/build/aov+              ${APP_SRC_DIR}/temp/aov+)
+add_subdirectory (${APP_SRC_DIR}/build/audio              ${APP_SRC_DIR}/temp/audio)
+add_subdirectory (${APP_SRC_DIR}/build/trp/cve           ${APP_SRC_DIR}/temp/trp/cve)
+add_subdirectory (${APP_SRC_DIR}/build/tsalg             ${APP_SRC_DIR}/temp/tsalg)
+add_subdirectory (${APP_SRC_DIR}/build/tsalg_video        ${APP_SRC_DIR}/temp/tsalg_video)
+add_subdirectory (${APP_SRC_DIR}/build/cpm              ${APP_SRC_DIR}/temp/cpm)
+add_subdirectory (${APP_SRC_DIR}/build/drv/efuse         ${APP_SRC_DIR}/temp/drv/efuse)
+add_subdirectory (${APP_SRC_DIR}/build/drv/wdt              ${APP_SRC_DIR}/temp/drv/wdt)
+add_subdirectory (${APP_SRC_DIR}/build/drv/lcd_spi        ${APP_SRC_DIR}/temp/drv/lcd_spi)
+add_subdirectory (${APP_SRC_DIR}/build/zoom              ${APP_SRC_DIR}/temp/zoom)
+add_subdirectory (${APP_SRC_DIR}/build/vpss              ${APP_SRC_DIR}/temp/vpss)
+add_subdirectory (${APP_SRC_DIR}/build/vgs              ${APP_SRC_DIR}/temp/vgs)
+add_subdirectory (${APP_SRC_DIR}/build/vi              ${APP_SRC_DIR}/temp/vi)
+add_subdirectory (${APP_SRC_DIR}/build/fastboot         ${APP_SRC_DIR}/temp/fastboot)
+add_subdirectory (${APP_SRC_DIR}/build/tsalg_multithreads  ${APP_SRC_DIR}/temp/tsalg_multithreads)
+add_subdirectory (${APP_SRC_DIR}/build/mvd              ${APP_SRC_DIR}/temp/mvd)
+add_subdirectory (${APP_SRC_DIR}/build/loop_pcpp             ${APP_SRC_DIR}/temp/loop_pcpp)
+add_subdirectory (${APP_SRC_DIR}/build/av_loop              ${APP_SRC_DIR}/temp/av_loop)

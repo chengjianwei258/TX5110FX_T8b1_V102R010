@@ -1,0 +1,25 @@
+--- drivers/usb/dwc2/hcd_intr.c
++++ drivers/usb/dwc2/hcd_intr.c
+@@ -147,22 +147,6 @@ static void dwc2_sof_intr(struct dwc2_hsotg *hsotg)
+ 
+ 	dwc2_track_missed_sofs(hsotg);
+ 
+-	/*
+-	 * Count down the post-TX window, but still schedule on this IRQ.
+-	 * The 10 ms tick is the only chance to start the CDC status pipe
+-	 * and any RX URB while SOF is otherwise masked.
+-	 */
+-	if (hsotg->sof_left)
+-		hsotg->sof_left--;
+-
+-	/* Most microframes have nothing due. Skip the channel scan then. */
+-	if (list_empty(&hsotg->periodic_sched_inactive) &&
+-	    list_empty(&hsotg->periodic_sched_ready) &&
+-	    list_empty(&hsotg->non_periodic_sched_inactive)) {
+-		dwc2_hcd_sof_gate(hsotg);
+-		return;
+-	}
+-
+ 	/* Determine whether any periodic QHs should be executed */
+ 	qh_entry = hsotg->periodic_sched_inactive.next;
+ 	while (qh_entry != &hsotg->periodic_sched_inactive) {

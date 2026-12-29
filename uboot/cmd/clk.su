@@ -1,0 +1,11 @@
+cmd/clk.c:17:13:show_clks	32	static
+cmd/clk.c:94:12:do_clk	24	static
+cmd/clk.c:55:12:soc_clk_dump	8	static
+cmd/clk.c:76:12:do_clk_dump	8	static
+cmd/clk.c:121:12:clk_test_entry	8	static
+cmd/clk.c:199:12:do_clk_test	0	static
+cmd/clk.c:134:6:clk_search_init	16	static
+cmd/clk.c:145:6:clk_search_set_result	0	static
+cmd/clk.c:151:13:clk_search_get_result	0	static
+cmd/clk.c:158:13:find_clks.isra	24	static
+cmd/clk.c:186:13:find_clk_by_name	16	static

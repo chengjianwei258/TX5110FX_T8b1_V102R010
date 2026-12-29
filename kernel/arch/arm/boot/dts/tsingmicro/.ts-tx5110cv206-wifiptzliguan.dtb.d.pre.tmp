@@ -1,0 +1,12 @@
+ts-tx5110cv206-wifiptzliguan.o: \
+ arch/arm/boot/dts/tsingmicro/ts-tx5110cv206-wifiptzliguan.dts \
+ arch/arm/boot/dts/tsingmicro/ts-tx5110-wifiptzliguan.dtsi \
+ scripts/dtc/include-prefixes/dt-bindings/interrupt-controller/arm-gic.h \
+ scripts/dtc/include-prefixes/dt-bindings/interrupt-controller/irq.h \
+ scripts/dtc/include-prefixes/dt-bindings/gpio/gpio.h \
+ arch/arm/boot/dts/tsingmicro/ts-tx5110-clk.dtsi \
+ scripts/dtc/include-prefixes/dt-bindings/clock/ts-tx5110-clk.h \
+ arch/arm/boot/dts/tsingmicro/ts-tx5110-reset.dtsi \
+ scripts/dtc/include-prefixes/dt-bindings/reset/ts-tx5110-resets.h \
+ arch/arm/boot/dts/tsingmicro/ts-tx5110-wifiptzliguan-pinctrl.dtsi \
+ scripts/dtc/include-prefixes/dt-bindings/pinctrl/pinctrl-ts-tx5110.h

@@ -1,0 +1,6 @@
+kernel/crypto/echainiv.ko
+kernel/drivers/dma/dmatest.ko
+kernel/drivers/misc/eeprom/at24.ko
+kernel/drivers/spi/spi-cadence-quadspi.ko
+kernel/drivers/watchdog/dw_wdt.ko
+kernel/lib/crc-itu-t.ko

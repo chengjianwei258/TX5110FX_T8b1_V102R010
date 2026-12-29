@@ -1,0 +1,1 @@
+cmd_drivers/reset/built-in.o :=  rm -f drivers/reset/built-in.o; /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-ar rcSTPD drivers/reset/built-in.o drivers/reset/core.o drivers/reset/hisilicon/built-in.o drivers/reset/ts/built-in.o 

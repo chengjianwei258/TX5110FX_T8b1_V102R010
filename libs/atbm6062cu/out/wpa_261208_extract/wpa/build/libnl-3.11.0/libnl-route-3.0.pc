@@ -1,0 +1,11 @@
+prefix=/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/atbm6062cu/out/wpa_261208_extract/wpa/out/sysroot
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: libnl-route
+Description: Netlink Routing Family Library
+Version: 3.11.0
+Requires: libnl-3.0
+Libs: -L${libdir} -lnl-route-3
+Cflags: -I${includedir}/libnl3

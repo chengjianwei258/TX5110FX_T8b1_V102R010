@@ -1,0 +1,4 @@
+drivers/clk/clk.c:16:5:clk_register	40	static
+drivers/clk/clk.c:53:7:clk_generic_get_rate	8	static
+drivers/clk/clk.c:58:13:clk_hw_get_name	0	static
+drivers/clk/clk.c:63:6:clk_dev_binded	0	static

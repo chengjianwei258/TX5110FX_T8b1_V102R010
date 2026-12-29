@@ -1,0 +1,4 @@
+cmd/bootm.c:59:12:do_bootm_subcommand	40	static
+cmd/bootm.c:93:5:do_bootm	48	static
+cmd/bootm.c:205:5:do_bootd	8	static
+cmd/bootm.c:140:5:bootm_maybe_autostart	24	static

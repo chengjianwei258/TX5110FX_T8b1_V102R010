@@ -1,0 +1,12 @@
+#!/bin/sh
+#
+# mount jffs2....
+#
+if [ `mount |grep mtdblock6 |wc -l` -eq 0 ]; then
+	mount -t jffs2 /dev/mtdblock6 /root
+	if [ $? -ne 0 ]; then
+		flash_erase -j /dev/mtd6  0 0
+		mount -t jffs2 /dev/mtdblock6 /root
+	fi
+fi
+mount -a

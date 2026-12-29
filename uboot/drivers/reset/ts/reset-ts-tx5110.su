@@ -1,0 +1,7 @@
+drivers/reset/ts/reset-ts-tx5110.c:175:36:ts_reset_search_by_id	4	static
+drivers/reset/ts/reset-ts-tx5110.c:189:12:tx5110_pm_reset_assert	16	static
+drivers/reset/ts/reset-ts-tx5110.c:232:12:tx5110_reset_deassert	0	static
+drivers/reset/ts/reset-ts-tx5110.c:226:12:tx5110_reset_assert	0	static
+drivers/reset/ts/reset-ts-tx5110.c:251:12:tx5110_reset_free	8	static
+drivers/reset/ts/reset-ts-tx5110.c:238:12:tx5110_reset_request	8	static
+drivers/reset/ts/reset-ts-tx5110.c:261:12:tx5110_reset_probe	24	static

@@ -1,0 +1,455 @@
+/*
+ * dts file for tsingmicro tx5326
+ *
+ * Copyright 2022 Tsingmicro, Inc.
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation; either version 2 of
+ * the License, or (at your option) any later version.
+ */
+
+#include <dt-bindings/pinctrl/pinctrl-ts-tx5326.h>
+
+/ {
+    pinctrl: pinctrl@f0389000 {
+        compatible = "ts,ts-pinctrl-tx5326";
+        status = "okay";
+        reg = <0x0 0xf0389000 0x0 0x1000>;
+        ts,npins = <PINMAX>;
+
+		mac0 {
+			//MAC_EPHY_CLK MAC_TXCLK MAC_TXEN MAC_TXD0 MAC_TXD1 MAC_RXDV MAC_RXD0 MAC_RXD1
+			//MAC_MDC MAC_MDIO MAC_TXD2 MAC_TXD3 MAC_RXCLK MAC_RXD2 MAC_RXD3
+			mac0_pinctrl0: mac0_grp_0 {
+				ts,pins = <PA0 PA1 PA2 PA3 PA4 PA5 PA6 PA7 PB0 PB1>;
+				mux,val = <0>;
+				function = "mac0";
+				groups = "mac0_grp_0";
+			};
+            mac0_pinctrl1: mac0_grp_1 {
+				ts,pins = <PB2 PB3 PB4 PB5 PB6>;
+				mux,val = <1>;
+				function = "mac0";
+				groups = "mac0_grp_1";
+			};
+			//GPIOB15
+			mac0_rst_pinctrl: mac0_grp_rst {
+				ts,pins = <PF7>;
+				mux,val = <5>;
+				function = "mac0";
+				groups = "mac0_grp_rst";
+			};				
+		};
+        
+        gpioa15 {
+            gpioa15_pinctrl: gpioa15_grp {
+                ts,pins = <PB7>;
+                mux,val = <5>;
+                function = "gpioa15";
+                groups = "gpioa15_grp";
+                drive-strength = <4>;
+                voltage-set-1v8;
+            };
+        };
+
+        gpiob16 {
+            gpiob16_pinctrl: gpiob16_grp {
+                ts,pins = <PG0>;
+                mux,val = <5>;
+                function = "gpiob16";
+                groups = "gpiob16_grp";
+                drive-strength = <4>;
+                voltage-set-1v8;
+            };
+        };
+
+		uspi0 {
+            uspi0_pinctrl: uspi0_grp {
+                ts,pins = <PF0 PF1 PF3>;
+                mux,val = <0>;
+                function = "uspi0";
+                groups = "uspi0_grp";
+            };
+        };
+
+		gpiob10 {
+            gpiob10_pinctrl: gpiob10_grp {
+                ts,pins = <PF2>;
+                mux,val = <5>;
+                function = "gpiob10";
+                groups = "gpiob10_grp";
+            };
+        };
+
+		uspi1 {
+            uspi1_pinctrl: uspi1_grp {
+                ts,pins = <PH4 PH5 PH7>;
+                mux,val = <0>;
+                function = "uspi1";
+                groups = "uspi1_grp";
+            };
+        };
+
+		gpiob30 {
+			gpiob30_pinctrl: gpiob30_grp {
+				ts,pins = <PH6>;
+				mux,val = <5>;
+				function = "gpiob30";
+				groups = "gpiob30_grp";
+                voltage-set-1v8;
+			};
+		};
+
+        gpiob14 {
+            gpiob14_pinctrl: gpiob14_grp {
+                ts,pins = <PF6>;
+                mux,val = <5>;
+                function = "gpiob14";
+                groups = "gpiob14_grp";
+            };
+        };
+
+		gpioa28 {
+			gpioa28_pinctrl: gpioa28_grp {
+				ts,pins = <PD4>;
+				mux,val = <5>;
+				function = "gpioa28";
+				groups = "gpioa28_grp";
+                voltage-set-1v8;
+			};
+		};
+
+		gpioa29 {
+			gpioa29_pinctrl: gpioa29_grp {
+				ts,pins = <PD5>;
+				mux,val = <5>;
+				function = "gpioa29";
+				groups = "gpioa29_grp";
+                voltage-set-1v8;
+			};
+		};
+
+		gpioa30 {
+			gpioa30_pinctrl: gpioa30_grp {
+				ts,pins = <PD6>;
+				mux,val = <5>;
+				function = "gpioa30";
+				groups = "gpioa30_grp";
+                voltage-set-1v8;
+			};
+		};
+
+		chip_out0 {
+			chip_out0_pinctrl: chip_out0_grp {
+				ts,pins = <PF5>;
+				mux,val = <0>;
+				function = "chip_out0";
+				groups = "chip_out0_grp";
+                voltage-set-1v8;
+			};
+		};
+
+        chip_out1 {
+			chip_out1_pinctrl: chip_out1_grp {
+				ts,pins = <PF4>;
+				mux,val = <0>;
+				function = "chip_out1";
+				groups = "chip_out1_grp";
+                voltage-set-1v8;
+			};
+		};
+
+		chip_out3 {
+			chip_out3_pinctrl: chip_out3_grp {
+				ts,pins = <PB7>;
+				mux,val = <0>;
+				function = "chip_out3";
+				groups = "chip_out3_grp";
+                voltage-set-1v8;
+			};
+		};
+
+		spi0 {
+            spi0_pinctrl: spi0_grp {
+                ts,pins = <PH0 PH2 PH3>;
+                mux,val = <0>;
+                function = "spi0";
+                groups = "spi0_grp";
+            };
+        };
+
+		gpiob25 {
+            gpiob25_pinctrl: gpiob25_grp {
+                ts,pins = <PH1>;
+                mux,val = <5>;
+                function = "gpiob25";
+                groups = "gpiob25_grp";
+            };
+        };
+
+		spi1 {
+            spi1_pinctrl: spi1_grp {
+                ts,pins = <PA0 PA2 PA3>;
+                mux,val = <3>;
+                function = "spi1";
+                groups = "spi1_grp";
+            };
+        };
+
+		gpioa1 {
+            gpioa1_pinctrl: gpioa1_grp {
+                ts,pins = <PA1>;
+                mux,val = <5>;
+                function = "gpioa1";
+                groups = "gpioa1_grp";
+            };
+        };
+		
+		gpioa21 {
+            gpioa21_pinctrl: gpioa21_grp {
+                ts,pins = <PC5>;
+                mux,val = <5>;
+                function = "gpioa21";
+                groups = "gpioa21_grp";
+            };
+        };
+
+		cd_detn_gpio {
+            cd_detn_gpio_pinctrl: cd_detn_gpio_grp {
+                ts,pins = <PC2>;
+                mux,val = <5>;
+                function = "cd_detn_gpio";
+                groups = "cd_detn_gpio_grp";
+            };
+        };
+
+        emmc0 {
+            emmc0_pinctrl: emmc0_grp {
+                ts,pins = <PD2 PD3 PD4 PD5 PD6 PD7>;
+                mux,val = <1>;
+                function = "emmc0";
+                groups = "emmc0_grp";
+                voltage-set-1v8;
+            };
+            emmc0_bus_wd8_pinctrl: emmc0_grp_1 {
+                ts,pins = <PH0 PH1 PH2 PH3>;
+                mux,val = <3>;
+                function = "emmc0";
+                groups = "emmc0_grp_1";
+                voltage-set-1v8;
+            };
+        };
+
+        emmc1 {
+            emmc1_pinctrl: emmc1_grp {
+                ts,pins = <PE0 PE1 PE2 PE3 PE4 PE5>;
+                mux,val = <0>;
+                function = "emmc1";
+                groups = "emmc1_grp";
+            };
+            sd_pwr_gpio_pinctrl: emmc_sd_pwr_gpio_grp {
+                ts,pins = <PE6>;
+                mux,val = <5>;
+                function = "emmc1";
+                groups = "emmc_sd_pwr_gpio_grp";
+            };
+        };
+
+        uart0 {
+            uart0_pinctrl: uart0_grp {
+                ts,pins = <PC0 PC1 PG6 PG7>;
+                mux,val = <0>;
+                function = "uart0";
+                groups = "uart0_grp";
+            };
+        };
+
+        uart1 {
+            uart1_pinctrl: uart1_grp {
+                ts,pins = <PH0 PH1 PH2 PH3>;
+                mux,val = <2>;
+                function = "uart1";
+                groups = "uart1_grp";
+            };
+        };
+
+        uart2 {
+            uart2_pinctrl: uart2_grp {
+                ts,pins = <PG4 PG5 PG2 PG3>;
+                mux,val = <0>;
+                function = "uart2";
+                groups = "uart2_grp";
+            };
+        };
+
+		i2c0 {
+			i2c0_pinctrl_0: i2c0_grp_0 {
+				ts,pins = <PF6 PF7>;
+				mux,val = <0>;
+				function = "i2c0";
+				groups = "i2c0_grp_0";
+                voltage-set-1v8;
+			};
+		};
+
+		i2c1 {
+			i2c1_pinctrl_0: i2c1_grp_0 {
+				ts,pins = <PG0 PG1>;
+				mux,val = <2>;
+				function = "i2c1";
+				groups = "i2c1_grp_0";
+                voltage-set-1v8;
+            };
+        };
+
+        i2c2 {
+            i2c2_pinctrl: i2c2_grp {
+                ts,pins = <PD0 PD1>;
+                mux,val = <1>;
+                function = "i2c2";
+                groups = "i2c2_grp";
+            };
+        };
+
+        i2c3 {
+            i2c3_pinctrl: i2c3_grp {
+                ts,pins = <PH0 PH1>;
+                mux,val = <1>;
+                function = "i2c3";
+                groups = "i2c3_grp";
+            };
+        };
+
+        pwm0 {
+            pwm0_pinctrl:pwm0_grp{
+                ts,pins = <PF4>;
+                mux,val = <1>;
+                function = "pwm0";
+                groups = "pwm0_grp";
+            };
+
+        };
+        pwm1 {
+            pwm1_pinctrl:pwm1_grp{
+                ts,pins = <PF5>;
+                mux,val = <1>;
+                function = "pwm1";
+                groups = "pwm1_grp";
+            };
+        };
+
+        usart1 {
+            usart1_pinctrl:usart1_grp{
+                ts,pins = <PD4 PD5>;    //conflict with emmc0
+                mux,val = <4>;
+                function = "usart1";
+                groups = "usart1_grp";
+            };
+        };
+
+        pdmic0 {
+            pdmic0_pinctrl_0: pdmic0_grp {
+                ts,pins = <PG0 PG1>;
+                mux,val = <0>;
+                function = "pdmic0";
+                groups = "pdmic0_grp";
+            };
+        };
+
+        pdmic1 {
+            pdmic1_pinctrl_0: pdmic1_grp {
+                ts,pins = <PE4 PE5>;    //conflict with emmc1
+                mux,val = <0>;
+                function = "pdmic1";
+                groups = "pdmic1_grp";
+            };
+        };
+
+        hdmi_virt {
+             hdmi_virt_pinctrl_0:hdmi_virt_grp_0 {
+                 ts,pins = <PF6 PF7 PG0 PG1 PG2 PG3 PF0 PF1 PF2 PF3 PF4 PF5 PC2 PC3 PC4 PC5 PC6 PC7 PG4 PG5 PG6 PG7>;//RGB
+                 mux,val = <4>;
+                 function = "hdmi_virt";
+                 groups = "hdmi_virt_grp_0";
+             };
+            // hdmi_virt_pinctrl_spi:hdmi_virt_grp_spi {
+            //    ts,pins = <PC2 PC3 PC4 PC5>;
+            //    mux,val = <3>;
+            //    function = "hdmi_virt";
+            //    groups = "hdmi_virt_grp_spi";
+            //    };
+
+        };
+        // pf7 mipi_bl_pwm pwr
+        // gpiob15 {
+        //    gpiob15_pinctrl: gpiob15_grp {
+            //    ts,pins = <PF7>;
+            //    mux,val = <5>;
+            //    function = "gpiob15";
+            //    groups = "gpiob15_grp";
+        //    };
+        // };
+		
+		i2s {
+			i2s_pinctrl: i2s_grp {
+				ts,pins = <PD2 PD3 PD4 PD5 PD6>;    //conflict with emmc0
+				mux,val = <2>;
+				function = "i2s";
+				groups = "i2s_grp";
+			};
+
+			i2s_pinctrl_1: i2s_grp_1 {
+				ts,pins = <PF0 PF1 PF2 PF3 PF4>;
+				mux,val = <2>;
+				function = "i2s";
+				groups = "i2s_grp_1";
+			};
+		};
+
+		usb0 {
+			usb_drvvbus_pinctrl: usb_grp {
+				ts,pins = <PE7>;
+				mux,val = <1>;
+				function = "usb0";
+				groups = "usb_grp";
+			};
+		};
+
+        ui2c0 {
+            ui2c0_pinctrl_0: ui2c0_pinctrl_0_grp {
+				ts,pins = <PF0 PF1>; 
+				mux,val = <0>;
+				function = "ui2c0";
+				groups = "ui2c0_pinctrl_0_grp";                
+            };
+
+            ui2c0_pinctrl_1: ui2c0_pinctrl_1_grp {
+				ts,pins = <PA6 PA7>;
+				mux,val = <2>;
+				function = "ui2c0";
+				groups = "ui2c0_pinctrl_1_grp";                
+            };
+        };
+
+        ui2c1 {
+            ui2c1_pinctrl_0: ui2c1_pinctrl_0_grp {
+				ts,pins = <PH4 PH5>;
+				mux,val = <0>;
+				function = "ui2c1";
+				groups = "ui2c1_pinctrl_0_grp";                
+            };
+
+            
+
+            ui2c1_pinctrl_1: ui2c1_pinctrl_1_grp {
+				ts,pins = <PB0 PB1>;
+				mux,val = <2>;
+				function = "ui2c1";
+				groups = "ui2c1_pinctrl_1_grp";                
+            };
+        };
+    };
+};
+
+

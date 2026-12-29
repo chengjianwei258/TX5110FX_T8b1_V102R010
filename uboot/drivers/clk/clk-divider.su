@@ -1,0 +1,14 @@
+drivers/clk/clk-divider.c:31:21:_get_table_div	0	static
+drivers/clk/clk-divider.c:42:21:_get_div	4	static
+drivers/clk/clk-divider.c:94:13:_is_valid_table_div	0	static
+drivers/clk/clk-divider.c:105:13:_is_valid_div	0	static
+drivers/clk/clk-divider.c:115:21:_get_table_val	0	static
+drivers/clk/clk-divider.c:126:21:_get_val	8	static
+drivers/clk/clk-divider.c:262:20:_register_divider_with_sync.constprop	32	static
+drivers/clk/clk-divider.c:196:20:_register_divider.constprop	40	static
+drivers/clk/clk-divider.c:58:15:divider_recalc_rate	24	static
+drivers/clk/clk-divider.c:76:14:clk_divider_recalc_rate	16	static
+drivers/clk/clk-divider.c:141:5:divider_get_val	24	static
+drivers/clk/clk-divider.c:157:14:clk_divider_set_rate	24	static
+drivers/clk/clk-divider.c:240:13:clk_register_divider	8	static
+drivers/clk/clk-divider.c:308:13:clk_register_divider_with_sync	16	static

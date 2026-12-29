@@ -1,0 +1,9 @@
+# sample_demo 测试用例，启动命令如下
+
+./sample_demo 0 --pcpp --camNum=3 --vpssSize=1080p,360p --viFps=10 --encBrate=768,384
+
+--pcpp 可选项,添加表示打开pcpp算法,
+--camNum=3 可选项,3表示启动三目设备(3主3子推流. 可选1,2,3)
+--vpssSize=1080p,360p 必选项, 主码流1080p, 子码流 360p.
+--viFps=10 可选项, 帧率配置
+--encBrate=600,180 可选项, 主码流码率600 kbps, 子码流 180 kbps.

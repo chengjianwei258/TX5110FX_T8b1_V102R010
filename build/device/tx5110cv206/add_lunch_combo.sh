@@ -1,0 +1,4 @@
+#!/bin/bash
+
+add_lunch_combo 912.tsingmicro_tx5110cv206_4gptzliguan_v1p0_debug_32
+add_lunch_combo 913.tsingmicro_tx5110cv206_wifiptzliguan_v1p0_debug_32

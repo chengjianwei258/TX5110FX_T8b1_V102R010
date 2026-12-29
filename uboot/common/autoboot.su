@@ -1,0 +1,6 @@
+common/autoboot.c:145:12:passwd_abort_key	96	static
+common/autoboot.c:228:12:abortboot_key_sequence	24	static
+common/autoboot.c:293:12:abortboot	0	static
+common/autoboot.c:310:13:process_fdt_options.constprop	8	static
+common/autoboot.c:327:13:bootdelay_process	16	static
+common/autoboot.c:364:6:autoboot_command	8	static

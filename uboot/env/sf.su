@@ -1,0 +1,5 @@
+env/sf.c:39:12:setup_flash_device	24	static
+env/sf.c:186:12:env_sf_save	12304	static
+env/sf.c:246:12:env_sf_load	16	static
+env/sf.c:283:14:env_sf_get_env_addr	0	static
+env/sf.c:290:12:env_sf_init	16	static

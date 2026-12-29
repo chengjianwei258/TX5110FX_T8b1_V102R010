@@ -1,0 +1,13 @@
+common/bootm.c:684:24:image_get_kernel	24	static
+common/bootm.c:341:12:handle_decomp_error	16	static
+common/bootm.c:369:12:bootm_load_os.constprop	64	static
+common/bootm.c:736:20:boot_get_kernel.constprop	56	static
+common/bootm.c:55:13:boot_start_lmb.constprop	8	static
+common/bootm.c:71:12:bootm_start.constprop	8	static
+common/bootm.c:85:12:bootm_find_os.isra	24	static
+common/bootm.c:50:13:board_quiesce_devices	0	static
+common/bootm.c:244:5:bootm_find_images	48	static
+common/bootm.c:314:12:bootm_find_other.constprop	16	static
+common/bootm.c:433:7:bootm_disable_interrupts	0	static
+common/bootm.c:551:5:do_bootm_states	48	static
+common/bootm.c:846:13:switch_to_non_secure_mode	0	static

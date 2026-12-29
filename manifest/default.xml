@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <!-- 远端：你的本地Gitea服务 -->
+    <remote name="gitea" fetch="http://192.168.110.250:3000/TX5110FX_T8b1_V102R010" />
+    <default remote="gitea" revision="main" />
+
+    <!-- 内核 -->
+    <project name="tx5110-kernel" path="kernel" />
+    <!-- uboot -->
+    <project name="tx5110-uboot" path="uboot" />
+    <!-- 预编译二进制（带git-lfs bin/ko） -->
+    <project name="tx5110-prebuilts" path="prebuilts" />
+    <!-- 编译脚本、环境、工具 -->
+    <project name="tx5110-build" path="build" />
+    <!-- 板级配置：dts、defconfig -->
+    <project name="tx5110-device" path="device" />
+    <!-- 第三方MPP库、头文件、ko -->
+    <project name="tx5110-libs" path="libs" />
+    <!-- sample应用代码 -->
+    <project name="tx5110-apps" path="apps" />
+    <!-- manifest清单本身（可选，一般不放进repo同步） -->
+    <!-- <project name="tx5110-manifest" path="manifest" /> -->
+</manifest>

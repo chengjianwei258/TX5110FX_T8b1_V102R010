@@ -1,0 +1,9 @@
+prefix=/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/atbm6062cu/out/wpa_261208_extract/wpa/out/sysroot
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: OpenSSL
+Description: Secure Sockets Layer and cryptography libraries and tools
+Version: 1.1.1w
+Requires: libssl libcrypto

@@ -1,0 +1,12 @@
+prefix=/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/atbm6062cu/out/wpa_261208_extract/wpa/out/sysroot
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+enginesdir=${libdir}/engines-1.1
+
+Name: OpenSSL-libcrypto
+Description: OpenSSL cryptography library
+Version: 1.1.1w
+Libs: -L${libdir} -lcrypto
+Libs.private: -ldl 
+Cflags: -I${includedir}

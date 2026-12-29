@@ -1,0 +1,15 @@
+cmd/mmc_fdisk.c:76:5:calc_unit	0	static
+cmd/mmc_fdisk.c:93:6:encode_chs	0	static
+cmd/mmc_fdisk.c:101:6:encode_partitionInfo	8	static
+cmd/mmc_fdisk.c:119:6:decode_partitionInfo	16	static
+cmd/mmc_fdisk.c:129:6:get_SDInfo	40	static
+cmd/mmc_fdisk.c:191:6:make_partitionInfo	64	static
+cmd/mmc_fdisk.c:255:5:make_mmc_partition	280	static
+cmd/mmc_fdisk.c:360:5:get_mmc_block_count	8	static
+cmd/mmc_fdisk.c:399:5:print_mmc_debug_info	16	static
+cmd/mmc_fdisk.c:438:5:get_mmc_mbr	8	static
+cmd/mmc_fdisk.c:467:5:put_mmc_mbr	536	static
+cmd/mmc_fdisk.c:504:5:get_mmc_part_info	576	static
+cmd/mmc_fdisk.c:554:5:print_mmc_part_info	176	static
+cmd/mmc_fdisk.c:607:5:create_mmc_fdisk	528	static
+cmd/mmc_fdisk.c:637:5:do_fdisk	16	static

@@ -1,0 +1,127 @@
+#!/bin/sh
+#
+# mount ubi....
+#
+
+MOUNT_DIR=/root
+UPDATE_DIR=/update
+root_ubi_num=1
+update_ubi_num=2
+
+bad_block_limit=20
+reserved_blks=`expr $bad_block_limit + 4`
+
+format_flag=.format_do_not_remove
+
+mtd_root=$(cat /proc/mtd | grep "root" -w  | awk -F: '{print $1}')
+mtd_update=$(cat /proc/mtd | grep "update" -w  | awk -F: '{print $1}')
+
+start() {
+	mount -o remount,ro /
+
+	if [ `cat /proc/cmdline | grep "ubi" | wc -l` -ne 0 ]; then
+		erase_size=`cat /proc/mtd |grep "env" -w | awk '/env/ {print $3}'`
+		erase_size=$((16#$erase_size))
+
+		root_size=`cat /proc/mtd |grep "root" -w | awk '/root/ {print $2}'`
+		root_size=$((16#$root_size))
+		#echo "root_size=$root_size"
+
+		ROOT_SIZE_MB=`expr \( $root_size \* 96 / 100 - $reserved_blks \* $erase_size \) / \( 1024 \* 1024 \)`
+		echo "Create $ROOT_SIZE_MB MiB ubi filesystem for $MOUNT_DIR"
+
+		if [ `mount |grep "ubi${root_ubi_num}:ubifs" |wc -l` -eq 0 ]; then
+			ubiattach -p /dev/$mtd_root -d $root_ubi_num -b $bad_block_limit
+
+			mount -t ubifs ubi${root_ubi_num}:ubifs $MOUNT_DIR
+			if [ $? -ne 0 ]; then
+				ubimkvol /dev/ubi${root_ubi_num} -N ubifs -s ${ROOT_SIZE_MB}MiB
+				mount -t ubifs ubi${root_ubi_num}:ubifs $MOUNT_DIR
+			fi
+
+			if [ ! -f $MOUNT_DIR/$format_flag ]; then
+				umount -f $MOUNT_DIR
+				ubidetach -p /dev/$mtd_root
+				ubiformat -y /dev/$mtd_root
+				#ubirmvol /dev/ubi${root_ubi_num} -n 0
+				ubiattach -p /dev/$mtd_root -d $root_ubi_num -b $bad_block_limit
+				ubimkvol /dev/ubi${root_ubi_num} -N ubifs -s ${ROOT_SIZE_MB}MiB
+				#mkfs.ubifs -f /dev/ubi${root_ubi_num}_0
+				mount -t ubifs ubi${root_ubi_num}:ubifs $MOUNT_DIR
+				if [ $? -eq 0 ]; then
+					touch $MOUNT_DIR/$format_flag
+				fi
+			fi
+		fi
+
+		update_size=`cat /proc/mtd |grep "update" -w | awk '/update/ {print $2}'`
+		update_size=$((16#$update_size))
+		#echo "update_size=$update_size"
+
+		UPDATE_SIZE_MB=`expr \( $update_size \* 96 / 100 - $reserved_blks \* $erase_size \) / \( 1024 \* 1024 \)`
+		echo "Create $UPDATE_SIZE_MB MiB ubi filesystem for $UPDATE_DIR"
+
+		if [ `mount |grep "ubi${update_ubi_num}:ubifs" |wc -l` -eq 0 ]; then
+			ubiattach -p /dev/$mtd_update -d $update_ubi_num -b $bad_block_limit
+
+			mount -t ubifs ubi${update_ubi_num}:ubifs $UPDATE_DIR
+			if [ $? -ne 0 ]; then
+					ubimkvol /dev/ubi${update_ubi_num} -N ubifs -s ${UPDATE_SIZE_MB}MiB
+					mount -t ubifs ubi${update_ubi_num}:ubifs $UPDATE_DIR
+			fi
+
+			if [ ! -f $UPDATE_DIR/$format_flag ]; then
+				umount -f $UPDATE_DIR
+				ubidetach -p /dev/$mtd_update
+				ubiformat -y /dev/$mtd_update
+				#ubirmvol /dev/ubi${update_ubi_num} -n 0
+				ubiattach -p /dev/$mtd_update -d $update_ubi_num -b $bad_block_limit
+				ubimkvol /dev/ubi${update_ubi_num} -N ubifs -s ${UPDATE_SIZE_MB}MiB
+				#mkfs.ubifs -f /dev/ubi${upadte_ubi_num}_0
+				mount -t ubifs ubi${update_ubi_num}:ubifs $UPDATE_DIR
+				if [ $? -eq 0 ]; then
+					touch $UPDATE_DIR/$format_flag
+				fi
+			fi
+		fi
+	else
+		if [ `mount |grep mtdblock6 |wc -l` -eq 0 ]; then
+			mount -t jffs2 /dev/mtdblock6 /root
+			if [ ! -f /root/$format_flag ]; then
+				flash_erase -j /dev/mtd6  0 0
+				mount -t jffs2 /dev/mtdblock6 /root
+				touch /root/$format_flag
+			fi
+		fi
+	fi
+}
+
+stop() {
+
+	umount $MOUNT_DIR
+	echo "umount $MOUNT_DIR"
+	ubidetach -p /dev/$mtd_root
+
+
+	umount $UPDATE_DIR
+	echo "umount $UPDATE_DIR"
+	ubidetach -p /dev/$mtd_update
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart|reload)
+        stop
+        start
+        ;;
+  *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+esac
+
+exit $?

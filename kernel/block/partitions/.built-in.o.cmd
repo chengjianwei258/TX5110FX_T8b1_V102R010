@@ -1,0 +1,1 @@
+cmd_block/partitions/built-in.o :=  rm -f block/partitions/built-in.o; /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-ar rcSTPD block/partitions/built-in.o block/partitions/check.o block/partitions/msdos.o block/partitions/efi.o 

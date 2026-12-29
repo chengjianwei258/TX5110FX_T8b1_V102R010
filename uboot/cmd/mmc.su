@@ -1,0 +1,17 @@
+cmd/mmc.c:969:12:do_mmcops	32	static
+cmd/mmc.c:863:12:do_mmc_setdsr	16	static
+cmd/mmc.c:124:20:init_mmc_device	16	static
+cmd/mmc.c:482:12:do_mmc_rescan	8	static
+cmd/mmc.c:1051:12:do_mmcdump	8	static
+cmd/mmc.c:564:12:parse_hwpart_user	40	static
+cmd/mmc.c:598:12:parse_hwpart_gp	32	static
+cmd/mmc.c:632:12:do_mmc_hwpartition	80	static
+cmd/mmc.c:556:12:do_mmc_list	8	static
+cmd/mmc.c:514:12:do_mmc_dev	24	static
+cmd/mmc.c:494:12:do_mmc_part	8	static
+cmd/mmc.c:452:12:do_mmc_erase	24	static
+cmd/mmc.c:421:12:do_mmc_write	24	static
+cmd/mmc.c:916:12:do_mmc_boot_wp	8	static
+cmd/mmc.c:328:12:do_mmc_read	24	static
+cmd/mmc.c:20:13:print_mmcinfo	624	static
+cmd/mmc.c:149:12:do_mmcinfo	8	static

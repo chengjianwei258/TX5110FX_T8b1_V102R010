@@ -1,0 +1,9 @@
+arch/arm/mach-ts/cpu.c:215:12:zynqmp_mmio_rawread	0	static
+arch/arm/mach-ts/cpu.c:111:6:mem_map_fill	0	static
+arch/arm/mach-ts/cpu.c:144:5:get_page_table_size	0	static
+arch/arm/mach-ts/cpu.c:169:14:zynqmp_get_silicon_version_secure	0	static
+arch/arm/mach-ts/cpu.c:180:14:zynqmp_get_silicon_version	8	static
+arch/arm/mach-ts/cpu.c:221:5:zynqmp_is_rawrw	0	static
+arch/arm/mach-ts/cpu.c:248:5:zynqmp_mmio_read	8	static
+arch/arm/mach-ts/cpu.c:196:12:zynqmp_mmio_rawwrite	24	static
+arch/arm/mach-ts/cpu.c:233:5:zynqmp_mmio_write	8	static

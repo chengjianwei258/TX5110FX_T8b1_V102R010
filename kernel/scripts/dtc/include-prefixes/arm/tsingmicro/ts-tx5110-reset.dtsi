@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Reset specification for Tsingmicor Soc
+ *
+ * (C) Copyright 2022 - 2022, Tsingmicro, Inc.
+ *
+ */
+#include <dt-bindings/reset/ts-tx5110-resets.h>
+
+/ {
+	ts_reset: reset-controller {
+		compatible = "ts,tx5110-reset";
+		reg = <0xF1004000 0x1000>;
+		#reset-cells = <1>;
+	};
+};
+
+&isp {
+	resets = <&ts_reset TS_ISP_CORE_RST>,
+		<&ts_reset TS_ISP_AXI_RST>,
+		<&ts_reset TS_ISP_AHB_RST>;
+	reset-names = "isp_core", "isp_axi", "isp_ahb";
+};
+
+&qspi {
+	resets = <&ts_reset TS_OSPI_APB_RST>,
+			 <&ts_reset TS_OSPI_AHB_RST>,
+			 <&ts_reset TS_OSPI_REF_RST>;
+	reset-names = "ospi_apb", "ospi_ahb", "ospi_ref";
+};
+
+&gmac0 {
+	resets = <&ts_reset TS_GMAC_RST>;
+	reset-names = "stmmaceth";
+};
+
+&amr {
+	resets = <&ts_reset TS_AMR_AHB_RST>,
+			 <&ts_reset TS_AMR_AXI_RST>,
+			 <&ts_reset TS_AMR_CORE_RST>;
+	reset-names = "amr_ahb", "amr_axi", "amr_core";
+};
+
+&pdmic {
+	resets = <&ts_reset TS_PDM_APB_RST>,
+			 <&ts_reset TS_PDM_CORE_RST>;
+	reset-names = "pdm_apb", "pdm_core";
+};
+
+&usb0 {
+	resets = <&ts_reset TS_USB_AHB_RST>,
+			 <&ts_reset TS_USB_PHY_RST>;
+	reset-names = "usbahb", "usbphy";
+};
+
+&adc {
+	resets = <&ts_reset TS_GPADC_APB_RST>;
+	reset-names = "adc";
+};
+
+&ocotp {
+	resets = <&ts_reset TS_OTPC_APB_RST>;
+	reset-names = "ts_otpc";
+};
+
+&dwahbdma0 {
+	resets = <&ts_reset TS_HDMA0_AHB_RST>;
+	reset-names = "ahb_dma";
+};
+
+&dwahbdma1 {
+	resets = <&ts_reset TS_HDMA1_AHB_RST>;
+	reset-names = "ahb_dma";
+};
+
+&watchdog0 {
+	resets = <&ts_reset TS_WDT_APB_RST>, <&ts_reset TS_WDT_T_RST>;
+	reset-names = "wdt_apb", "wdt_tick";
+};

@@ -1,0 +1,28 @@
+# tsingmicro-License-Identifier: GPL-2.0
+#
+# Copyright (c) 2018, captain Tsingmicro <captain@tsingmicro.com>
+
+config BOOT_SCRIPT_OFFSET
+	hex "Boot script offset"
+	depends on ARCH_TS
+	default 0x3E80000 if ARCH_TS
+	help
+	   Specifies distro boot script offset in NAND/NOR flash.
+
+config ON_FPGA
+	bool "is run on fpga"
+	default n
+	depends on ARCH_TS
+
+config TS_AUTO_BURN_BOOTCFG_FUSE
+	bool "Auto burn boot-config fuse (bank1 word3 = 0x13) on first boot"
+	depends on ARCH_TS_TX5110
+	default n
+	help
+	   On boot, read efuse bank1 word3 and, if the boot-config bits 0x13 are
+	   not yet set, program them once. This skips NAND as a boot medium and
+	   shortens the UART download timeout. The efuse is OTP and irreversible;
+	   the value takes effect only after the next reset. Disable this after
+	   production programming is complete.
+	   
+source "board/tsingmicro/tx5112/Kconfig"

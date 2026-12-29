@@ -1,0 +1,1 @@
+cmd_drivers/usb/serial/built-in.o :=  rm -f drivers/usb/serial/built-in.o; /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-ar rcSTPD drivers/usb/serial/built-in.o drivers/usb/serial/usbserial.o drivers/usb/serial/option.o drivers/usb/serial/usb_wwan.o 

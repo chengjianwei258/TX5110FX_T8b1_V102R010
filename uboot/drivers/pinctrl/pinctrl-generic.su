@@ -1,0 +1,9 @@
+drivers/pinctrl/pinctrl-generic.c:115:12:pinmux_enable_setting	0	static
+drivers/pinctrl/pinctrl-generic.c:49:12:pinctrl_group_name_to_selector	24	static
+drivers/pinctrl/pinctrl-generic.c:19:12:pinctrl_pin_name_to_selector	24	static
+drivers/pinctrl/pinctrl-generic.c:81:12:pinmux_func_name_to_selector	24	static
+drivers/pinctrl/pinctrl-generic.c:222:12:pinconf_enable_setting.constprop	0	static
+drivers/pinctrl/pinctrl-generic.c:216:12:pinconf_prop_name_to_param.constprop	0	static
+drivers/pinctrl/pinctrl-generic.c:241:12:pinctrl_generic_set_state_one.isra	40	static
+drivers/pinctrl/pinctrl-generic.c:293:12:pinctrl_generic_set_state_subnode	40	static
+drivers/pinctrl/pinctrl-generic.c:335:5:pinctrl_generic_set_state	24	static

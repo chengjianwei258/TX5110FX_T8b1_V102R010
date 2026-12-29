@@ -1,0 +1,33 @@
+#!/bin/sh
+
+# Mount proc/sys/devpts and tmpfs entries from /etc/fstab (/tmp, /dev/shm, /run)
+# even if init did not process /etc/inittab.
+mkdir -p /dev/pts /dev/shm /tmp /run
+/bin/mount -a
+
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+file_list="S10mdev S10mount_flash S11load_ko S12wifi S40network"
+for i in $file_list;do
+
+     file_path="/etc/init.d/$i"
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$file_path" ] && continue
+
+     case "$file_path" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set start
+		. "$file_path"
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    "$file_path" start
+	    ;;
+    esac
+done
+

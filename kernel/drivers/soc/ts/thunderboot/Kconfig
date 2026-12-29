@@ -1,0 +1,37 @@
+
+config TS_THUNDER_BOOT_SYS
+	bool "Tsingmicro TS_THUNDER_BOOT_SYS"
+	default y
+	help
+		enable tsingmicro thunder boot-kernel sys module.
+
+config TS_THUNDER_BOOT_KPPL
+	bool "Tsingmicro TS_THUNDER_BOOT_KPPL"
+	default y
+	help
+		enable tsingmicro thunder boot-kernel pipeline module.
+
+config TS_THUNDER_BOOT_VPE
+	bool "Tsingmicro TS_THUNDER_BOOT_VPE"
+	default y
+	help
+		enable tsingmicro thunder boot-vpe module.
+
+config TS_THUNDER_BOOT_VPU
+	bool "Tsingmicro TS_THUNDER_BOOT_VPU"
+	default y
+	help
+		enable tsingmicro thunder boot-vpu module.
+
+config TS_THUNDER_BOOT_OSD
+	bool "Tsingmicro TS_THUNDER_BOOT_OSD"
+	default y
+	help
+		enable tsingmicro thunder boot-osd module.
+
+config TS_HCTOSYS_EARLY
+	bool "Tsingmicro TS_HCTOSYS_EARLY"
+	depends on TS_THUNDER_BOOT_OSD
+	default y
+	help
+		enable hctosys early to ensure tsingmicro thunder boot-osd module get correct time.

@@ -1,0 +1,13 @@
+drivers/spi/cadence_qspi.c:420:12:cadence_spi_set_mode	16	static
+drivers/spi/cadence_qspi.c:528:13:cadence_spi_mem_supports_op	0	static
+drivers/spi/cadence_qspi.c:548:12:cadence_spi_of_to_plat	16	static
+drivers/spi/cadence_qspi.c:408:12:cadence_spi_remove	16	static
+drivers/spi/cadence_qspi.c:62:12:cadence_spi_read_id.constprop	64	static
+drivers/spi/cadence_qspi.c:295:13:wakeup_gpio_init.isra	32	static
+drivers/spi/cadence_qspi.c:313:12:cadence_spi_probe	48	static
+drivers/spi/cadence_qspi.c:47:12:cadence_spi_write_speed.isra	32	static
+drivers/spi/cadence_qspi.c:80:12:spi_calibration	56	static
+drivers/spi/cadence_qspi.c:164:12:cadence_spi_set_speed	24	static
+drivers/spi/cadence_qspi.c:36:12:cadence_qspi_apb_dma_read	0	static
+drivers/spi/cadence_qspi.c:440:12:cadence_spi_mem_exec_op	24	static
+drivers/spi/cadence_qspi.c:42:12:cadence_qspi_versal_flash_reset	0	static

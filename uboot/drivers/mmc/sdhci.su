@@ -1,0 +1,17 @@
+drivers/mmc/sdhci.c:42:13:sdhci_cmd_done	4	static
+drivers/mmc/sdhci.c:59:13:sdhci_transfer_pio	0	static
+drivers/mmc/sdhci.c:501:13:sdhci_set_power	0	static
+drivers/mmc/sdhci.c:24:13:sdhci_reset	16	static
+drivers/mmc/sdhci.c:692:12:sdhci_deferred_probe	8	static
+drivers/mmc/sdhci.c:706:12:sdhci_get_cd	16	static
+drivers/mmc/sdhci.c:174:12:sdhci_transfer_data	40	static
+drivers/mmc/sdhci.c:242:12:sdhci_send_command	40	static
+drivers/mmc/sdhci.c:407:5:sdhci_set_clock	32	static
+drivers/mmc/sdhci.c:560:12:sdhci_set_ios	16	static
+drivers/mmc/sdhci.c:531:6:sdhci_set_uhs_timing	0	static
+drivers/mmc/sdhci.c:627:13:sdhci_phy_init	0	static
+drivers/mmc/sdhci.c:632:13:sdhci_pwr_init	0	static
+drivers/mmc/sdhci.c:637:12:sdhci_init	24	static
+drivers/mmc/sdhci.c:685:5:sdhci_probe	8	static
+drivers/mmc/sdhci.c:753:5:sdhci_setup_cfg	32	static
+drivers/mmc/sdhci.c:908:5:sdhci_bind	0	static

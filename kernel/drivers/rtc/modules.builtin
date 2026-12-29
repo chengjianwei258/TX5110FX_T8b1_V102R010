@@ -1,0 +1,2 @@
+kernel/drivers/rtc/rtc-ts.ko
+kernel/drivers/rtc/rtc-lp-ts.ko

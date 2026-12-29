@@ -1,0 +1,3 @@
+cmd/fuse.c:28:12:confirm_prog	8	static
+cmd/fuse.c:17:12:strtou32	24	static
+cmd/fuse.c:43:12:do_fuse	48	static

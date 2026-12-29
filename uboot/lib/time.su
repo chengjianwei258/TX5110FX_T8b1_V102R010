@@ -1,0 +1,11 @@
+lib/time.c:121:25:tick_to_time	16	static
+lib/time.c:141:25:tick_to_time_us	16	static
+lib/time.c:107:25:get_ticks	8	static
+lib/time.c:130:12:timer_init	0	static
+lib/time.c:136:14:get_timer	8	static
+lib/time.c:150:17:get_timer_us	16	static
+lib/time.c:160:30:timer_get_us	8	static
+lib/time.c:155:22:get_timer_us_long	8	static
+lib/time.c:165:10:usec_to_tick	16	static
+lib/time.c:173:13:__udelay	16	static
+lib/time.c:185:6:udelay	16	static

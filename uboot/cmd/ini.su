@@ -1,0 +1,8 @@
+cmd/ini.c:49:14:lskip	0	static
+cmd/ini.c:59:14:find_char_or_comment	4	static
+cmd/ini.c:202:12:ini_handler	16	static
+cmd/ini.c:39:14:rstrip	8	static
+cmd/ini.c:79:14:memgets.constprop	32	static
+cmd/ini.c:71:14:strncpy0.constprop.isra	8	static
+cmd/ini.c:116:12:ini_parse.constprop	344	static
+cmd/ini.c:229:12:do_ini	24	static

@@ -1,0 +1,5 @@
+/out/
+/buildroot.tar.gz
+/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf.tar.xz
+/apps/sample/tsalg/test_1280x720_120f.yuv
+/'

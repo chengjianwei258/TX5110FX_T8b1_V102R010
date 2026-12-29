@@ -1,0 +1,1 @@
+cmd_drivers/gpio/built-in.o :=  /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-ld.bfd    -r -o drivers/gpio/built-in.o drivers/gpio/dwapb_gpio.o drivers/gpio/gpio-uclass.o 

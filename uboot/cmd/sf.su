@@ -1,0 +1,11 @@
+cmd/sf.c:46:12:sf_parse_len_arg	24	static
+cmd/sf.c:87:12:do_spi_flash_probe	56	static
+cmd/sf.c:78:14:bytes_per_second	8	static
+cmd/sf.c:172:20:spi_flash_update_block	32	static
+cmd/sf.c:214:12:spi_flash_update	72	static
+cmd/sf.c:264:12:do_spi_flash_read_write	80	static
+cmd/sf.c:322:12:do_spi_flash_erase	72	static
+cmd/sf.c:354:12:do_spi_protect	40	static
+cmd/sf.c:385:12:do_spi_read_reg	24	static
+cmd/sf.c:425:12:do_spi_write_reg	32	static
+cmd/sf.c:645:12:do_spi_flash	16	static

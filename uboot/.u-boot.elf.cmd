@@ -1,0 +1,1 @@
+cmd_u-boot.elf := /home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/prebuilts/host/gcc/gcc-ts-10.3-2023.10-x86_64-arm-none-linux-uclibcgnueabihf/bin/arm-ts-linux-uclibcgnueabihf-ld.bfd u-boot-elf.o -o u-boot.elf -T u-boot-elf.lds --defsym="_start"=0x1000000 -Ttext=0x1000000

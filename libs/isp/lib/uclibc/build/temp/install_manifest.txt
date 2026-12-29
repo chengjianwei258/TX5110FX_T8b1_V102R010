@@ -1,0 +1,4 @@
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/out/lib/libcjson.a
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/lib/libsen_modules.a
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/lib/libsensor_sc450ai.a
+/home/chengjianwei/tsing_5110/TX5110FX_T8b1_V102R010/libs/isp/lib/uclibc/build/temp/lib/libcsi2d_sc450ai.a

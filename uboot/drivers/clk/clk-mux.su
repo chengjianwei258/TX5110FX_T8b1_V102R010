@@ -1,0 +1,9 @@
+drivers/clk/clk-mux.c:99:12:clk_fetch_parent_index	16	static
+drivers/clk/clk-mux.c:39:5:clk_mux_val_to_index	0	static
+drivers/clk/clk-mux.c:66:14:clk_mux_index_to_val	0	static
+drivers/clk/clk-mux.c:117:12:clk_mux_set_parent	16	static
+drivers/clk/clk-mux.c:83:4:clk_mux_get_parent	8	static
+drivers/clk/clk-mux.c:160:14:clk_mux_get_rate	24	static
+drivers/clk/clk-mux.c:189:13:clk_hw_register_mux_table	32	static
+drivers/clk/clk-mux.c:246:13:clk_register_mux_table	4	static
+drivers/clk/clk-mux.c:262:13:clk_register_mux	32	static
